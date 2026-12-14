@@ -118,6 +118,13 @@ function hideToast() {
     }
 }
 
+function showInfoModal(title, message) {
+    safeSetText('infoModalTitle', title || 'Informasi');
+    safeSetText('infoModalMessage', message || '');
+    const modal = document.getElementById('infoModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
 function closeInfoModal() {
     const modal = document.getElementById('infoModal');
     if (modal) modal.classList.add('hidden');

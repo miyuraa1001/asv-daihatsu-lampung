@@ -29,3 +29,80 @@
         .animate-laser {
             animation: laserSweep 1.8s ease-in-out infinite;
         }
+
+        /* Unified Custom Dropdown System (Desktop & Mobile) */
+        .asv-native-select-hidden {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .asv-dropdown-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            text-align: left;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.15s ease;
+        }
+
+        .asv-dropdown-trigger[aria-expanded="true"] {
+            border-color: #D71921 !important;
+            box-shadow: 0 0 0 2px rgba(215, 25, 33, 0.18);
+        }
+
+        .asv-dropdown-trigger[aria-expanded="true"] .asv-dropdown-chevron {
+            transform: rotate(180deg);
+            color: #D71921;
+        }
+
+        .asv-dropdown-chevron {
+            transition: transform 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        @keyframes asvDropdownFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-4px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes asvSheetSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .asv-dropdown-panel-desktop {
+            animation: asvDropdownFadeIn 0.15s ease-out forwards;
+            overscroll-behavior: contain;
+        }
+
+        .asv-dropdown-panel-mobile {
+            animation: asvSheetSlideUp 0.2s ease-out forwards;
+            overscroll-behavior: contain;
+        }
+
+        .asv-dropdown-list {
+            overscroll-behavior: contain;
+        }

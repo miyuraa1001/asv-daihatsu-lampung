@@ -215,23 +215,17 @@ function handleAuthAction() {
 
 // Fungsi Logout
 function handleLogout() {
-    if (typeof askConfirm === 'function') {
-        askConfirm(
-            'Konfirmasi Keluar',
-            'Apakah Anda yakin ingin mengakhiri sesi petugas saat ini?',
-            function () {
-                // Hapus sesi user aktif dari browser
-                localStorage.removeItem('asv_active_user');
-                updateActiveUserUI(null);
-                showToast('Sesi Berakhir', 'Anda telah keluar. Silakan login kembali.', 'info');
-                openLoginModal();
-            }
-        );
-    } else if (confirm('Apakah Anda yakin ingin keluar?')) {
-        localStorage.removeItem('asv_active_user');
-        updateActiveUserUI(null);
-        openLoginModal();
-    }
+    askConfirm(
+        'Konfirmasi Keluar',
+        'Apakah Anda yakin ingin mengakhiri sesi petugas saat ini?',
+        function () {
+            // Hapus sesi user aktif dari browser
+            localStorage.removeItem('asv_active_user');
+            updateActiveUserUI(null);
+            showToast('Sesi Berakhir', 'Anda telah keluar. Silakan login kembali.', 'info');
+            openLoginModal();
+        }
+    );
 }
 
 function handleChangePasswordSubmit(e) {
