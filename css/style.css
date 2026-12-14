@@ -31,6 +31,16 @@
         }
 
         /* Unified Custom Dropdown System (Desktop & Mobile) */
+        #asvDropdownPortal {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+        }
+
+        #asvDropdownPortal.hidden {
+            display: none !important;
+        }
+
         .asv-native-select-hidden {
             position: absolute !important;
             width: 1px !important;

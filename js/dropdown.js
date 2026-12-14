@@ -288,9 +288,9 @@
             }
         };
 
-        // Fokus ke search input jika ada, atau scroll opsi terpilih ke view
+        // Fokus ke search input hanya di desktop (di mobile jangan auto-focus agar keyboard tidak langsung muncul menutupi layar)
         setTimeout(() => {
-            if (searchInput) {
+            if (searchInput && !isMobile) {
                 searchInput.focus();
             } else {
                 const selectedBtn = listEl.querySelector('button[aria-selected="true"]');
@@ -419,9 +419,15 @@
         }
     });
 
-    // Tutup floating dropdown desktop saat resize agar posisi selalu akurat
+    // Tutup floating dropdown desktop hanya jika lebar layar berubah (abaikan perubahan tinggi akibat keyboard virtual mobile)
+    let lastWindowWidth = window.innerWidth;
     window.addEventListener('resize', () => {
-        if (activeDropdownState) closeActiveDropdown(false);
+        const currentWidth = window.innerWidth;
+        const widthChanged = Math.abs(currentWidth - lastWindowWidth) > 20;
+        lastWindowWidth = currentWidth;
+        if (activeDropdownState && widthChanged && currentWidth >= 640) {
+            closeActiveDropdown(false);
+        }
     });
 
     // Expose ke global scope

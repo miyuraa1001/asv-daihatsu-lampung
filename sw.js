@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asv-daihatsu-shell-v2';
+const CACHE_NAME = 'asv-daihatsu-shell-v3';
 const APP_SHELL_ASSETS = [
     './',
     './index.html',
