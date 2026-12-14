@@ -1,4 +1,4 @@
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&display=swap');
         body {
             font-family: 'Inter', sans-serif;
             -webkit-tap-highlight-color: transparent;
@@ -117,7 +117,17 @@
             overscroll-behavior: contain;
         }
 
-        /* Hero Dynamic SVG Progress Ring Animation */
+        /* Hero Dynamic SVG Progress Ring Animation & Display Typography */
         .asv-progress-ring-arc {
             transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-title-font {
+            font-family: 'Montserrat', 'Inter', sans-serif;
+            font-style: italic;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-stat-font {
+            font-family: 'Montserrat', 'Inter', sans-serif;
         }

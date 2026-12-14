@@ -244,20 +244,20 @@
     <!-- VIEW 1: DASHBOARD STOCK OPNAME (PRO-INSIGHT EDITION) -->
     <main id="dashboardView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
         
-        <!-- HERO BANNER: ASV Asset Control Center -->
-        <div class="relative overflow-hidden rounded-3xl shadow-xl border border-slate-800/40 bg-gradient-to-br from-[#021c44] via-[#042c64] to-[#02193c] text-white">
+        <!-- HERO BANNER: ASV Asset Control Center (Proporsi Side-by-Side Serempak Mobile & Desktop seperti Referensi) -->
+        <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl border border-slate-800/40 bg-gradient-to-br from-[#021c44] via-[#042c64] to-[#02193c] text-white">
             <!-- Layer 1: Background tekstur hex & navy hero -->
             <img src="assets/bg-hero.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-left opacity-75 pointer-events-none select-none">
 
-            <!-- Layer 2: Ilustrasi gudang, laptop, & barcode scanner di kanan atas/kanan -->
-            <div class="absolute top-0 right-0 w-[68%] sm:w-[60%] lg:w-[56%] h-[62%] sm:h-full pointer-events-none select-none overflow-hidden">
-                <img src="assets/ilustrasi-aset.png" alt="" aria-hidden="true" class="w-full h-full object-cover object-right opacity-70 sm:opacity-75">
+            <!-- Layer 2: Ilustrasi gudang, laptop, & barcode scanner di sisi kanan -->
+            <div class="absolute inset-y-0 right-0 w-[62%] sm:w-[58%] lg:w-[55%] pointer-events-none select-none overflow-hidden">
+                <img src="assets/ilustrasi-aset.png" alt="" aria-hidden="true" class="w-full h-full object-cover object-right opacity-75">
                 <div class="absolute inset-0 bg-gradient-to-r from-[#021c44] via-[#021c44]/65 to-transparent"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#021c44] via-[#021c44]/25 to-transparent sm:via-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#021c44]/60 via-transparent to-[#021c44]/25"></div>
             </div>
 
-            <!-- Layer 3: Aksen Gelombang Merah Daihatsu (Kiri Atas & Kanan Bawah — selalu tampil di Mobile & Desktop) -->
-            <svg class="absolute top-0 left-0 w-36 sm:w-52 h-24 sm:h-32 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
+            <!-- Layer 3: Aksen Gelombang Merah Daihatsu (Kiri Atas & Kanan Bawah — proporsional di Mobile & Desktop) -->
+            <svg class="absolute top-0 left-0 w-20 sm:w-44 lg:w-52 h-14 sm:h-28 lg:h-32 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
                 <path d="M0 0 H185 C135 28 82 28 38 72 C18 92 8 112 0 128 Z" fill="url(#heroRedTopGrad)" />
                 <path d="M0 0 H145 C98 22 54 24 22 60 C10 74 4 88 0 100 Z" fill="#E60012" opacity="0.65" />
                 <defs>
@@ -267,7 +267,7 @@
                     </linearGradient>
                 </defs>
             </svg>
-            <svg class="absolute bottom-0 right-0 w-40 sm:w-56 h-24 sm:h-32 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
+            <svg class="absolute bottom-0 right-0 w-24 sm:w-48 lg:w-56 h-14 sm:h-28 lg:h-32 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
                 <path d="M220 130 H30 C82 104 134 102 180 56 C198 38 210 18 220 0 Z" fill="url(#heroRedBotGrad)" />
                 <path d="M220 130 H82 C126 108 164 104 196 68 C208 54 215 40 220 26 Z" fill="#E60012" opacity="0.7" />
                 <defs>
@@ -278,50 +278,50 @@
                 </defs>
             </svg>
 
-            <!-- Konten Hero -->
-            <div class="relative z-10 p-4 sm:p-6 lg:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5">
+            <!-- Konten Hero: Selalu 2 Kolom Horizontal (Kiri Info + Quick Actions, Kanan Progress Ring) -->
+            <div class="relative z-10 p-3 sm:p-6 lg:p-8 flex flex-row items-center justify-between gap-2 sm:gap-6 lg:gap-8">
                 
-                <!-- Kolom Kiri: Badge, Judul, Deskripsi, & 4 Quick Action -->
-                <div class="space-y-3 sm:space-y-4 max-w-xl">
+                <!-- Kolom Kiri: Badge, Judul Italic, Deskripsi, & 4 Quick Action -->
+                <div class="flex-1 min-w-0 space-y-2 sm:space-y-4">
                     <div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#E60012] to-[#9f1239] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-lg shadow-daihatsu-600/40 border border-white/20">
-                            <i class="fa-solid fa-tower-broadcast text-[10px] animate-pulse"></i>
+                        <span class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-[#E60012] to-[#9f1239] text-white text-[7px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-md shadow-daihatsu-600/40 border border-white/20">
+                            <i class="fa-solid fa-tower-broadcast text-[7px] sm:text-[10px] animate-pulse"></i>
                             <span>Live Monitoring</span>
                         </span>
-                        <h2 class="text-[1.45rem] sm:text-3xl lg:text-[2.1rem] font-black text-white mt-2.5 leading-[1.08] tracking-tight drop-shadow-xs">
+                        <h2 class="hero-title-font text-[15px] sm:text-3xl lg:text-[2.35rem] font-black text-white mt-1.5 sm:mt-3 leading-[1.06] drop-shadow-xs">
                             ASV Asset<br>Control Center
                         </h2>
-                        <p class="text-[11px] sm:text-sm text-slate-200/90 mt-1.5 leading-snug max-w-[260px] sm:max-w-md">
+                        <p class="text-[8px] sm:text-xs lg:text-sm text-slate-200/90 mt-1 sm:mt-2 leading-tight sm:leading-relaxed max-w-[165px] sm:max-w-md">
                             Monitoring dan verifikasi aset dalam satu sistem terintegrasi.
                         </p>
                     </div>
 
-                    <!-- 4 Quick Action Glass Buttons (Desktop tampil di sini, Mobile tetap rapi 4 kolom) -->
-                    <div class="grid grid-cols-4 gap-2 sm:gap-2.5 max-w-md pt-0.5">
-                        <button type="button" onclick="openScanMethodModal()" class="hero-quick-btn group flex flex-col items-center justify-center gap-1 py-2 sm:py-2.5 px-1.5 rounded-xl sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
-                            <i class="fa-solid fa-barcode text-sm sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
-                            <span class="text-[9.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full">Scan Aset</span>
+                    <!-- 4 Quick Action Glass Buttons -->
+                    <div class="grid grid-cols-4 gap-1 sm:gap-2.5 max-w-[170px] sm:max-w-md pt-0.5">
+                        <button type="button" onclick="openScanMethodModal()" class="hero-quick-btn group flex flex-col items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2.5 px-0.5 sm:px-2 rounded-lg sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
+                            <i class="fa-solid fa-barcode text-[11px] sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
+                            <span class="text-[6.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full leading-tight">Scan Aset</span>
                         </button>
-                        <button type="button" onclick="filterMasterFromDashboard('SCANNED')" class="hero-quick-btn group flex flex-col items-center justify-center gap-1 py-2 sm:py-2.5 px-1.5 rounded-xl sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
-                            <i class="fa-solid fa-layer-group text-sm sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
-                            <span class="text-[9.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full">Verifikasi</span>
+                        <button type="button" onclick="filterMasterFromDashboard('SCANNED')" class="hero-quick-btn group flex flex-col items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2.5 px-0.5 sm:px-2 rounded-lg sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
+                            <i class="fa-solid fa-layer-group text-[11px] sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
+                            <span class="text-[6.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full leading-tight">Verifikasi</span>
                         </button>
-                        <button type="button" onclick="switchView('history')" class="hero-quick-btn group flex flex-col items-center justify-center gap-1 py-2 sm:py-2.5 px-1.5 rounded-xl sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
-                            <i class="fa-solid fa-chart-column text-sm sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
-                            <span class="text-[9.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full">Laporan</span>
+                        <button type="button" onclick="switchView('history')" class="hero-quick-btn group flex flex-col items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2.5 px-0.5 sm:px-2 rounded-lg sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
+                            <i class="fa-solid fa-chart-column text-[11px] sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
+                            <span class="text-[6.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full leading-tight">Laporan</span>
                         </button>
-                        <button type="button" onclick="switchView('recap')" class="hero-quick-btn group flex flex-col items-center justify-center gap-1 py-2 sm:py-2.5 px-1.5 rounded-xl sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
-                            <i class="fa-solid fa-cubes-stacked text-sm sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
-                            <span class="text-[9.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full">Rekap</span>
+                        <button type="button" onclick="switchView('recap')" class="hero-quick-btn group flex flex-col items-center justify-center gap-0.5 sm:gap-1.5 py-1.5 sm:py-2.5 px-0.5 sm:px-2 rounded-lg sm:rounded-2xl bg-[#0c356a]/65 hover:bg-[#13478a]/85 backdrop-blur-md border border-sky-300/25 transition shadow-md">
+                            <i class="fa-solid fa-cubes-stacked text-[11px] sm:text-lg text-white group-hover:scale-110 transition-transform"></i>
+                            <span class="text-[6.5px] sm:text-[11px] font-semibold text-white/95 truncate max-w-full leading-tight">Rekap</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Kolom Kanan: Live Animated Progress Ring Card (Dinamis via SVG + JS) -->
-                <div class="bg-[#061c3d]/60 backdrop-blur-md border border-sky-200/20 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex items-center gap-3.5 sm:gap-5 shadow-2xl shrink-0">
+                <div class="bg-[#061c3d]/60 backdrop-blur-md border border-sky-200/20 rounded-l-[32px] rounded-r-2xl sm:rounded-l-[64px] sm:rounded-r-3xl p-2 sm:p-5 lg:p-6 flex items-center gap-2 sm:gap-5 shadow-2xl shrink-0">
                     <!-- Dynamic Circular SVG Progress Ring -->
-                    <div class="relative w-[5.75rem] h-[5.75rem] sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
-                        <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_10px_rgba(16,185,129,0.4)]" viewBox="0 0 120 120" aria-hidden="true">
+                    <div class="relative w-[58px] h-[58px] sm:w-28 sm:h-28 lg:w-32 lg:h-32 shrink-0 flex items-center justify-center">
+                        <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_8px_rgba(16,185,129,0.45)]" viewBox="0 0 120 120" aria-hidden="true">
                             <defs>
                                 <linearGradient id="asvProgressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                     <stop offset="0%" stop-color="#34d399" />
@@ -333,26 +333,26 @@
                             <!-- Dynamic Active Arc -->
                             <circle id="dashOverallRingArc" cx="60" cy="60" r="50" fill="none" stroke="url(#asvProgressGrad)" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="asv-progress-ring-arc" />
                         </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
-                            <span id="dashOverallRing" class="text-xl sm:text-[1.7rem] font-black text-white leading-none tracking-tight">0%</span>
-                            <span class="text-[7px] sm:text-[8.5px] font-bold uppercase tracking-wider text-slate-300 mt-1">Terverifikasi</span>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1.5 sm:px-3">
+                            <span id="dashOverallRing" class="hero-stat-font text-[13px] sm:text-2xl lg:text-[1.85rem] font-black text-white leading-none tracking-tight">0%</span>
+                            <span class="text-[5px] sm:text-[8.5px] font-bold uppercase tracking-wider text-slate-300 mt-0.5 sm:mt-1">Terverifikasi</span>
                         </div>
                     </div>
 
                     <!-- Progres Detail -->
-                    <div class="min-w-0 space-y-1.5 sm:space-y-2">
+                    <div class="min-w-0 space-y-1 sm:space-y-2 pr-0.5 sm:pr-2">
                         <div>
-                            <span class="text-[9.5px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-300 block leading-tight">Progres Stock Opname</span>
-                            <div id="dashOverallText" class="text-lg sm:text-2xl font-black text-white tracking-tight mt-0.5 leading-tight">0 / 0</div>
+                            <span class="text-[6.5px] sm:text-[10px] lg:text-[11px] font-bold uppercase tracking-wider text-slate-300 block leading-tight">Progres<br class="sm:hidden"> Stock Opname</span>
+                            <div id="dashOverallText" class="hero-stat-font text-[13px] sm:text-2xl lg:text-[1.75rem] font-black text-white tracking-tight mt-0.5 leading-tight whitespace-nowrap">0 / 0</div>
                         </div>
-                        <div class="space-y-1 text-[10.5px] sm:text-xs text-slate-200/95">
-                            <div class="flex items-center gap-1.5">
-                                <i class="fa-solid fa-circle-check text-emerald-400 text-[11px] shrink-0"></i>
-                                <span class="truncate"><strong id="dashHeroScannedCount" class="font-extrabold text-white">0</strong> aset terverifikasi</span>
+                        <div class="space-y-0.5 sm:space-y-1 text-[7px] sm:text-xs text-slate-200/95">
+                            <div class="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-[8px] sm:text-xs shrink-0"></i>
+                                <span><strong id="dashHeroScannedCount" class="font-extrabold text-white">0</strong> aset terverifikasi</span>
                             </div>
-                            <div class="flex items-center gap-1.5">
-                                <i class="fa-solid fa-hourglass-half text-rose-400 text-[11px] shrink-0"></i>
-                                <span class="truncate"><strong id="dashHeroPendingCount" class="font-extrabold text-white">0</strong> aset belum scan</span>
+                            <div class="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+                                <i class="fa-solid fa-hourglass-half text-rose-400 text-[8px] sm:text-xs shrink-0"></i>
+                                <span><strong id="dashHeroPendingCount" class="font-extrabold text-white">0</strong> aset belum scan</span>
                             </div>
                         </div>
                     </div>
