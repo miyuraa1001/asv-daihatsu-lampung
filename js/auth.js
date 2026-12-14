@@ -148,6 +148,16 @@ function updateActiveUserUI(userData) {
             sidebarAuthBtn.className = 'mt-1.5 text-emerald-400 hover:text-emerald-300 font-semibold text-[11px] flex items-center gap-1 transition';
             sidebarAuthBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket text-[10px]"></i> <span>Masuk / Login</span>';
         }
+        const statusDot = document.getElementById('sidebarStatusDot');
+        const compactStatusBtn = document.getElementById('sidebarCompactStatusBtn');
+        const compactAuthBtn = document.getElementById('sidebarCompactAuthBtn');
+        if (statusDot) statusDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+        if (compactStatusBtn) compactStatusBtn.title = 'Belum Login';
+        if (compactAuthBtn) {
+            compactAuthBtn.title = 'Masuk / Login';
+            compactAuthBtn.className = 'w-11 h-11 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/20 text-emerald-400 hover:text-emerald-300 flex items-center justify-center transition cursor-pointer';
+            compactAuthBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket text-base"></i>';
+        }
 
         if (profileNameEl) profileNameEl.textContent = 'Belum Login';
         if (profileRoleEl) profileRoleEl.textContent = 'Akses Belum Terautentikasi';
@@ -182,6 +192,16 @@ function updateActiveUserUI(userData) {
     if (sidebarAuthBtn) {
         sidebarAuthBtn.className = 'mt-1.5 text-rose-400 hover:text-rose-300 font-semibold text-[11px] flex items-center gap-1 transition';
         sidebarAuthBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket text-[10px]"></i> <span>Keluar / Logout</span>';
+    }
+    const statusDotActive = document.getElementById('sidebarStatusDot');
+    const compactStatusBtnActive = document.getElementById('sidebarCompactStatusBtn');
+    const compactAuthBtnActive = document.getElementById('sidebarCompactAuthBtn');
+    if (statusDotActive) statusDotActive.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]';
+    if (compactStatusBtnActive) compactStatusBtnActive.title = `${userData.name}${userData.npk ? ' (NPK: ' + userData.npk + ')' : ''}`;
+    if (compactAuthBtnActive) {
+        compactAuthBtnActive.title = 'Keluar / Logout';
+        compactAuthBtnActive.className = 'w-11 h-11 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/20 text-rose-400 hover:text-rose-300 flex items-center justify-center transition cursor-pointer';
+        compactAuthBtnActive.innerHTML = '<i class="fa-solid fa-right-from-bracket text-base"></i>';
     }
 
     if (profileNameEl) profileNameEl.textContent = userData.name;

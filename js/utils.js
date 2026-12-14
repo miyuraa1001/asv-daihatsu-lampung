@@ -151,20 +151,33 @@ function executePendingConfirmAction() {
     }
 }
 
-function toggleSidebar() {
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('sidebarOverlay');
-    if (!sidebar || !overlay) return;
-
-    const isClosed = sidebar.classList.contains('-translate-x-full');
-    if (isClosed) {
-        sidebar.classList.remove('-translate-x-full');
-        overlay.classList.remove('hidden');
+function setDesktopSidebarState(isCollapsed) {
+    const icon = document.getElementById('sidebarToggleIcon');
+    if (isCollapsed) {
+        document.body.classList.add('sidebar-collapsed');
+        document.body.classList.remove('sidebar-expanded');
+        if (icon) icon.className = 'fa-solid fa-angles-right text-sm';
     } else {
-        sidebar.classList.add('-translate-x-full');
-        overlay.classList.add('hidden');
+        document.body.classList.remove('sidebar-collapsed');
+        document.body.classList.add('sidebar-expanded');
+        if (icon) icon.className = 'fa-solid fa-angles-left text-sm';
     }
+    try {
+        localStorage.setItem('asv_sidebar_collapsed', isCollapsed ? 'true' : 'false');
+    } catch (e) {}
 }
+
+function toggleSidebar() {
+    const isCurrentlyCollapsed = document.body.classList.contains('sidebar-collapsed');
+    setDesktopSidebarState(!isCurrentlyCollapsed);
+}
+
+// Inisialisasi state sidebar desktop tersimpan (default: collapsed mini rail)
+(function initDesktopSidebarState() {
+    const saved = localStorage.getItem('asv_sidebar_collapsed');
+    const shouldCollapse = saved === null ? true : saved === 'true';
+    setDesktopSidebarState(shouldCollapse);
+})();
 
 function switchView(viewName) {
     const views = {
@@ -201,9 +214,9 @@ function switchView(viewName) {
     Object.keys(desktopBtns).forEach(key => {
         if (desktopBtns[key]) {
             if (key === viewName) {
-                desktopBtns[key].className = "w-full flex items-center space-x-3 px-3 py-3 sm:py-2.5 rounded-xl sm:rounded-lg bg-daihatsu-600 text-white font-medium text-sm transition text-left";
+                desktopBtns[key].className = "sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl bg-daihatsu-600/20 text-daihatsu-400 border border-daihatsu-500/30 font-semibold text-sm transition text-left";
             } else {
-                desktopBtns[key].className = "w-full flex items-center space-x-3 px-3 py-3 sm:py-2.5 rounded-xl sm:rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 font-medium text-sm transition text-left";
+                desktopBtns[key].className = "sidebar-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 border border-transparent font-medium text-sm transition text-left";
             }
         }
     });
@@ -235,11 +248,6 @@ function switchView(viewName) {
         settings: "Pengaturan"
     };
     safeSetText('headerViewTitle', titleMap[viewName] || "Stock Opname");
-
-    const sidebar = document.getElementById('sidebar');
-    if (sidebar && !sidebar.classList.contains('-translate-x-full')) {
-        toggleSidebar();
-    }
 
     if (viewName === 'dashboard') renderKPIs();
     if (viewName === 'masterdata') {
