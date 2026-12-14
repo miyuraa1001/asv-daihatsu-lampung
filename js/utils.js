@@ -218,6 +218,15 @@ function switchView(viewName) {
         }
     });
 
+    const mobileSettingsBtn = document.getElementById('mobileSettingsBtn');
+    if (mobileSettingsBtn) {
+        if (viewName === 'settings') {
+            mobileSettingsBtn.className = "sm:hidden p-2 rounded-xl bg-daihatsu-600 text-white border border-daihatsu-600 transition focus:outline-none shrink-0 shadow-xs";
+        } else {
+            mobileSettingsBtn.className = "sm:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition focus:outline-none shrink-0";
+        }
+    }
+
     const titleMap = {
         dashboard: "Stock Opname",
         masterdata: "Daftar Aset ",

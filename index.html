@@ -113,8 +113,8 @@
     <!-- Sidebar Overlay -->
     <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden transition-opacity"></div>
 
-    <!-- Slide-over Hamburger Sidebar -->
-    <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 sm:w-80 bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl">
+    <!-- Slide-over Hamburger Sidebar (Desktop Only — Mobile memakai Bottom Nav + Icon Pengaturan di Header) -->
+    <aside id="sidebar" class="hidden sm:flex fixed top-0 left-0 bottom-0 w-72 sm:w-80 bg-slate-900 text-white z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex-col shadow-2xl">
         <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
             <div class="flex items-center space-x-3">
                 <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow-md">
@@ -204,7 +204,7 @@
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[3.5rem] sm:min-h-[3.75rem] py-2 flex items-center justify-between gap-2 sm:gap-3">
             <div class="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-1">
-                <button onclick="toggleSidebar()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition focus:outline-none shrink-0" aria-label="Menu Navigasi">
+                <button onclick="toggleSidebar()" class="hidden sm:inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition focus:outline-none shrink-0" aria-label="Menu Navigasi">
                     <i class="fa-solid fa-bars text-base sm:text-lg"></i>
                 </button>
 
@@ -222,13 +222,13 @@
                 </div>
             </div>
 
-            <!-- Branch Filter Selector -->
-            <div class="flex items-center shrink-0">
+            <!-- Branch Filter Selector + Mobile Settings Gear Icon -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
                     <span class="text-xs text-slate-500 pl-2 pr-1 font-medium hidden md:inline-flex items-center gap-1.5">
                         <i class="fa-solid fa-building text-slate-400"></i> Cabang:
                     </span>
-                    <select id="branchSelector" onchange="onBranchChange()" class="bg-white text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-daihatsu-500 shadow-xs max-w-[130px] sm:max-w-none">
+                    <select id="branchSelector" onchange="onBranchChange()" class="bg-white text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-daihatsu-500 shadow-xs max-w-[125px] sm:max-w-none">
                         <option value="ALL">Semua Cabang</option>
                         <option value="D660">D660 (LAMPUNG A. YANI)</option>
                         <option value="D661">D661 (LAMPUNG S. HATTA)</option>
@@ -237,6 +237,11 @@
                         <option value="D664">D664 (LAMPUNG TIMUR)</option>
                     </select>
                 </div>
+
+                <!-- Icon Gerigi Pengaturan Khusus Mobile (Pengganti Sidebar Mobile) -->
+                <button type="button" id="mobileSettingsBtn" onclick="switchView('settings')" class="sm:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition focus:outline-none shrink-0" aria-label="Pengaturan Sistem" title="Pengaturan">
+                    <i class="fa-solid fa-gear text-base"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -855,6 +860,34 @@
                         <button id="settingsAuthBtn" onclick="handleAuthAction()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-2xs shrink-0">
                             <i class="fa-solid fa-right-to-bracket"></i>
                             <span id="settingsAuthBtnText">Masuk / Login</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1B. KARTU INSTALL APLIKASI PWA (MOBILE & DESKTOP) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-mobile-screen-button text-daihatsu-600"></i>
+                            <span>Aplikasi Perangkat (PWA)</span>
+                        </h3>
+                        <span id="settingsPwaStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] bg-astra-50 text-astra-700 border border-astra-200 px-2.5 py-0.5 rounded-full font-semibold">
+                            <i class="fa-solid fa-download text-[10px]"></i> Siap Diinstal
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-astra-900 to-daihatsu-900 text-white p-4 rounded-xl shadow-md">
+                        <div class="flex items-center space-x-3.5 min-w-0">
+                            <img src="assets/icons/icon-192.png" alt="Icon ASV PWA" class="w-12 h-12 rounded-2xl shrink-0 shadow-md border border-white/15">
+                            <div class="min-w-0">
+                                <h4 id="settingsPwaInstallTitle" class="font-black text-white text-sm sm:text-base truncate">Install Aplikasi ASV</h4>
+                                <p id="settingsPwaInstallDesc" class="text-xs text-slate-200/90 mt-0.5 leading-relaxed">Pasang di Layar Utama HP atau Desktop untuk akses lebih cepat tanpa browser.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" id="settingsPwaInstallBtn" onclick="triggerPwaInstall()" class="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-download text-daihatsu-600"></i>
+                            <span id="settingsPwaInstallBtnText">Install Aplikasi</span>
                         </button>
                     </div>
                 </div>
