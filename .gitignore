@@ -1,0 +1,22 @@
+# Markdown documentation
+*.md
+
+# Environment variables
+.env
+.env.*
+*.env
+
+# Google Apps Script files
+kode.gs
+Kode.gs
+code.gs
+Code.gs
+*.gs
+
+# Dependencies & build/deploy artifacts
+node_modules/
+.vercel
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
