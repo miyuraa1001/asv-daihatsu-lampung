@@ -116,3 +116,8 @@
         .asv-dropdown-list {
             overscroll-behavior: contain;
         }
+
+        /* Hero Dynamic SVG Progress Ring Animation */
+        .asv-progress-ring-arc {
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }

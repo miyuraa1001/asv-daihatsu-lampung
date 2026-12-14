@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asv-daihatsu-shell-v3';
+const CACHE_NAME = 'asv-daihatsu-shell-v4';
 const APP_SHELL_ASSETS = [
     './',
     './index.html',
@@ -21,7 +21,15 @@ const APP_SHELL_ASSETS = [
     './assets/icons/icon-192.png',
     './assets/icons/icon-512.png',
     './assets/icons/apple-touch-icon.png',
-    './assets/icons/favicon.png'
+    './assets/icons/favicon.png',
+    './assets/bg-hero.png',
+    './assets/ilustrasi-aset.png',
+    './assets/bg-card-total.png',
+    './assets/bg-card-verifikasi.png',
+    './assets/bg-card-belum.png',
+    './assets/icon-total-aset.png',
+    './assets/icon-terverifikasi.png',
+    './assets/icon-belum-scan.png'
 ];
 
 self.addEventListener('install', (event) => {

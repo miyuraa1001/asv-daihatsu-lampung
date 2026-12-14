@@ -34,16 +34,30 @@ function renderKPIs() {
         pendingPct = 0;
     }
 
-    // 1. Update Teks Kartu KPI Utama
-    safeSetText('cardTotalAsset', totalAsset);
-    safeSetText('cardScannedAsset', totalScanned);
-    safeSetText('cardPendingAsset', totalPending);
+    // 1. Update Teks Kartu KPI Utama (Format angka ribuan id-ID)
+    const fmtTotal = totalAsset.toLocaleString('id-ID');
+    const fmtScanned = totalScanned.toLocaleString('id-ID');
+    const fmtPending = totalPending.toLocaleString('id-ID');
+
+    safeSetText('cardTotalAsset', fmtTotal);
+    safeSetText('cardScannedAsset', fmtScanned);
+    safeSetText('cardPendingAsset', fmtPending);
     safeSetText('cardScannedPct', `${scannedPct}%`);
     safeSetText('cardPendingPct', `${pendingPct}%`);
 
-    // 2. Update Welcome Banner Badge Ring & Teks Progres
+    // 2. Update Hero Banner Dynamic SVG Progress Ring & Teks Progres
     safeSetText('dashOverallRing', `${scannedPct}%`);
-    safeSetText('dashOverallText', `${totalScanned} dari ${totalAsset} Aset Selesai`);
+    safeSetText('dashOverallText', `${fmtScanned} / ${fmtTotal}`);
+    safeSetText('dashHeroScannedCount', fmtScanned);
+    safeSetText('dashHeroPendingCount', fmtPending);
+
+    const ringArc = document.getElementById('dashOverallRingArc');
+    if (ringArc) {
+        const circumference = 2 * Math.PI * 50; // r = 50 -> 314.16
+        const clampedPct = Math.max(0, Math.min(100, Number(scannedPct) || 0));
+        ringArc.style.strokeDasharray = `${circumference.toFixed(2)}`;
+        ringArc.style.strokeDashoffset = `${(circumference * (1 - clampedPct / 100)).toFixed(2)}`;
+    }
     
     const descLabel = branchVal === 'ALL' ? 'Master Data Internal' : `Business Area: ${branchVal}`;
     safeSetText('labelFilterDesc', descLabel);
@@ -173,16 +187,30 @@ function updateDashboardStats() {
     const scannedPct = totalAsset > 0 ? Math.round((totalScanned / totalAsset) * 100) : 0;
     const pendingPct = totalAsset > 0 ? Math.round((totalPending / totalAsset) * 100) : 0;
 
-    // Update Teks Kartu KPI
-    safeSetText('cardTotalAsset', totalAsset);
-    safeSetText('cardScannedAsset', totalScanned);
-    safeSetText('cardPendingAsset', totalPending);
+    // Update Teks Kartu KPI (Format angka ribuan id-ID)
+    const fmtTotal = totalAsset.toLocaleString('id-ID');
+    const fmtScanned = totalScanned.toLocaleString('id-ID');
+    const fmtPending = totalPending.toLocaleString('id-ID');
+
+    safeSetText('cardTotalAsset', fmtTotal);
+    safeSetText('cardScannedAsset', fmtScanned);
+    safeSetText('cardPendingAsset', fmtPending);
     safeSetText('cardScannedPct', `${scannedPct}%`);
     safeSetText('cardPendingPct', `${pendingPct}%`);
 
-    // Update Welcome Banner Badge Ring
+    // Update Hero Banner Dynamic SVG Progress Ring
     safeSetText('dashOverallRing', `${scannedPct}%`);
-    safeSetText('dashOverallText', `${totalScanned} dari ${totalAsset} Aset Selesai`);
+    safeSetText('dashOverallText', `${fmtScanned} / ${fmtTotal}`);
+    safeSetText('dashHeroScannedCount', fmtScanned);
+    safeSetText('dashHeroPendingCount', fmtPending);
+
+    const ringArc = document.getElementById('dashOverallRingArc');
+    if (ringArc) {
+        const circumference = 2 * Math.PI * 50;
+        const clampedPct = Math.max(0, Math.min(100, Number(scannedPct) || 0));
+        ringArc.style.strokeDasharray = `${circumference.toFixed(2)}`;
+        ringArc.style.strokeDashoffset = `${(circumference * (1 - clampedPct / 100)).toFixed(2)}`;
+    }
 
     const descLabel = selectedBranch === 'ALL' ? 'Semua Cabang Terdaftar' : `Business Area: ${selectedBranch}`;
     safeSetText('labelFilterDesc', descLabel);

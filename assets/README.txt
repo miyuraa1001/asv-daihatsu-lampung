@@ -1,0 +1,1 @@
+Aset PNG dipotong dari lembar desain hasil generasi, bukan file desain asli. Sebagian memiliki latar putih. Gunakan logo resmi jika tersedia. Progress ring referensi bersifat statis; implementasikan angka dan progres dengan CSS/SVG dinamis. Grafik kartu hanya dekorasi. Tidak ada tombol Mulai Scan Aset.
