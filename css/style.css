@@ -131,3 +131,23 @@
         .hero-stat-font {
             font-family: 'Montserrat', 'Inter', sans-serif;
         }
+
+        /* Animasi melayang lembut untuk 4 badge fitur di Hero Banner */
+        @keyframes heroTileFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .hero-float-tile {
+            animation: heroTileFloat 3.4s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .hero-float-delay-1 { animation-delay: 0s; }
+        .hero-float-delay-2 { animation-delay: 0.45s; }
+        .hero-float-delay-3 { animation-delay: 0.9s; }
+        .hero-float-delay-4 { animation-delay: 1.35s; }
