@@ -115,8 +115,12 @@ function showToast(title, message, type = 'success') {
     }
 
     clearTimeout(toastTimeout);
-    toastBox.classList.remove('opacity-0', '-translate-y-4');
-    toastBox.classList.add('opacity-100', 'translate-y-0');
+    toastBox.classList.remove('invisible', 'opacity-0', '-translate-y-4');
+    toastBox.classList.add('visible', 'opacity-100', 'translate-y-0');
+    if (contentEl) {
+        contentEl.classList.remove('pointer-events-none');
+        contentEl.classList.add('pointer-events-auto');
+    }
 
     const duration = type === 'info' ? 2400 : 3000;
     toastTimeout = setTimeout(() => { hideToast(); }, duration);
@@ -124,9 +128,14 @@ function showToast(title, message, type = 'success') {
 
 function hideToast() {
     const toastBox = document.getElementById('toastBox');
+    const contentEl = document.getElementById('toastContent');
+    if (contentEl) {
+        contentEl.classList.remove('pointer-events-auto');
+        contentEl.classList.add('pointer-events-none');
+    }
     if (toastBox) {
-        toastBox.classList.remove('opacity-100', 'translate-y-0');
-        toastBox.classList.add('opacity-0', '-translate-y-4');
+        toastBox.classList.remove('visible', 'opacity-100', 'translate-y-0');
+        toastBox.classList.add('invisible', 'opacity-0', '-translate-y-4');
     }
 }
 
