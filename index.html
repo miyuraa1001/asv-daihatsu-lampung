@@ -262,15 +262,14 @@
             <!-- Layer 1: Background tekstur hex & navy hero -->
             <img src="assets/bg-hero.png" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-left opacity-75 pointer-events-none select-none">
 
-            <!-- Layer 2: Ilustrasi gudang, laptop, & barcode scanner di sisi kanan (tanpa garis sambungan tajam) -->
-            <div class="absolute inset-y-0 right-0 w-[64%] sm:w-[62%] lg:w-[62%] pointer-events-none select-none overflow-hidden">
+            <!-- Layer 2: Ilustrasi gudang, laptop, & barcode scanner di sisi kanan (seamless alpha mask, tanpa garis sambungan) -->
+            <div class="hero-illus-mask absolute inset-y-0 right-0 w-[68%] sm:w-[66%] lg:w-[64%] pointer-events-none select-none overflow-hidden">
                 <img src="assets/ilustrasi-aset.png" alt="" aria-hidden="true" class="w-full h-full object-cover object-right opacity-80">
-                <div class="absolute inset-0" style="background: linear-gradient(90deg, #021c44 0%, rgba(2,28,68,0.82) 28%, rgba(2,28,68,0.35) 58%, rgba(2,28,68,0.08) 100%);"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#021c44]/65 via-transparent to-[#021c44]/20"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#021c44]/55 via-transparent to-[#021c44]/15"></div>
             </div>
 
             <!-- Layer 3: Aksen Gelombang Merah Daihatsu (Kiri Atas & Kanan Bawah — proporsional di Mobile & Desktop) -->
-            <svg class="absolute top-0 left-0 w-20 sm:w-44 lg:w-64 h-14 sm:h-28 lg:h-40 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
+            <svg class="absolute top-0 left-0 w-20 sm:w-40 lg:w-52 h-12 sm:h-24 lg:h-28 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
                 <path d="M0 0 H185 C135 28 82 28 38 72 C18 92 8 112 0 128 Z" fill="url(#heroRedTopGrad)" />
                 <path d="M0 0 H145 C98 22 54 24 22 60 C10 74 4 88 0 100 Z" fill="#E60012" opacity="0.65" />
                 <defs>
@@ -280,7 +279,8 @@
                     </linearGradient>
                 </defs>
             </svg>
-            <svg class="absolute bottom-0 right-0 w-24 sm:w-48 lg:w-64 h-14 sm:h-28 lg:h-40 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
+            <!-- Layer 3B: Gelombang merah kanan bawah -->
+            <svg class="absolute bottom-0 right-0 w-24 sm:w-44 lg:w-56 h-12 sm:h-24 lg:h-28 pointer-events-none select-none z-[1]" viewBox="0 0 220 130" fill="none" aria-hidden="true">
                 <path d="M220 130 H30 C82 104 134 102 180 56 C198 38 210 18 220 0 Z" fill="url(#heroRedBotGrad)" />
                 <path d="M220 130 H82 C126 108 164 104 196 68 C208 54 215 40 220 26 Z" fill="#E60012" opacity="0.7" />
                 <defs>

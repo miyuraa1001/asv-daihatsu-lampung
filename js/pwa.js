@@ -29,7 +29,7 @@ function updatePwaInstallUI() {
             if (descEl) descEl.textContent = 'Berjalan dalam mode aplikasi';
             if (badgeEl) {
                 badgeEl.textContent = 'Aktif';
-                badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 shrink-0';
+                badgeEl.className = 'sidebar-label text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 shrink-0';
             }
         } else {
             btn.disabled = false;
@@ -42,7 +42,7 @@ function updatePwaInstallUI() {
             }
             if (badgeEl) {
                 badgeEl.textContent = 'Install';
-                badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white shrink-0';
+                badgeEl.className = 'sidebar-label text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white shrink-0';
             }
         }
     }

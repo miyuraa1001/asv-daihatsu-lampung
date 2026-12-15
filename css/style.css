@@ -132,6 +132,12 @@
             font-family: 'Montserrat', 'Inter', sans-serif;
         }
 
+        /* Seamless fade mask for hero right illustration (eliminates vertical seam) */
+        .hero-illus-mask {
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, rgba(0, 0, 0, 0.92) 60%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, rgba(0, 0, 0, 0.92) 60%, #000 100%);
+        }
+
         /* Animasi melayang lembut untuk 4 badge fitur di Hero Banner */
         @keyframes heroTileFloat {
             0%, 100% {
@@ -170,35 +176,45 @@
             body.sidebar-expanded #sidebar {
                 width: 272px;
             }
-            body.sidebar-collapsed #sidebar .sidebar-label {
+            body.sidebar-collapsed #sidebar .sidebar-label,
+            body.sidebar-collapsed #sidebar #sidebarPwaInstallBadge {
                 display: none !important;
             }
             body.sidebar-collapsed #sidebar .sidebar-header-wrap {
                 flex-direction: column;
                 justify-content: center;
+                align-items: center;
                 gap: 0.75rem;
                 padding: 1rem 0.5rem;
             }
             body.sidebar-collapsed #sidebar .sidebar-nav-btn {
-                width: 46px;
+                width: 44px;
                 height: 44px;
                 margin-left: auto;
                 margin-right: auto;
                 padding: 0;
                 justify-content: center;
-                border-radius: 0.9rem;
+                border-radius: 0.875rem;
             }
             body.sidebar-collapsed #sidebar .sidebar-pwa-wrap {
-                padding: 0.5rem 0.75rem;
+                padding: 0.65rem 0.5rem;
+                display: flex;
+                justify-content: center;
             }
             body.sidebar-collapsed #sidebar #sidebarPwaInstallBtn {
-                width: 46px;
+                width: 44px;
                 height: 44px;
                 margin-left: auto;
                 margin-right: auto;
                 padding: 0;
                 justify-content: center;
-                border-radius: 0.9rem;
+                align-items: center;
+                gap: 0;
+                border-radius: 0.875rem;
+            }
+            body.sidebar-collapsed #sidebar #sidebarPwaInstallBtn > div {
+                justify-content: center;
+                gap: 0;
             }
             body.sidebar-collapsed #sidebar .sidebar-footer-expanded {
                 display: none !important;
