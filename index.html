@@ -214,7 +214,7 @@
 
     <!-- Main Header Navbar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[3.25rem] sm:min-h-[3.75rem] py-1.5 sm:py-2 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-5 min-h-[3.25rem] sm:min-h-[3.5rem] py-1.5 flex items-center justify-between gap-2 sm:gap-3">
             <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                 <!-- Logo & Judul Halaman (Mobile: judul kecil di bawah ASV agar tidak terpotong; Desktop: sejajar) -->
                 <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -256,7 +256,7 @@
     </header>
 
     <!-- VIEW 1: DASHBOARD STOCK OPNAME (PRO-INSIGHT EDITION) -->
-    <main id="dashboardView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-5 space-y-3 sm:space-y-4">
+    <main id="dashboardView" class="flex-grow max-w-[1440px] w-full mx-auto px-2.5 sm:px-4 lg:px-5 py-2.5 sm:py-3.5 space-y-2.5 sm:space-y-3.5">
         
         <!-- HERO BANNER: ASV Asset Control Center (Fluid Container-Query — Anti-Geser di Mobile, Desktop, & saat Sidebar Buka/Tutup) -->
         <div class="asv-hero-card relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl bg-gradient-to-br from-[#021c44] via-[#042c64] to-[#02193c] text-white">
@@ -376,12 +376,12 @@
         </div>
 
         <!-- KPI Metric Cards (3 Kolom Serempak Mobile & Desktop seperti Referensi) -->
-        <section class="grid grid-cols-3 gap-2 sm:gap-4">
+        <section class="grid grid-cols-3 gap-2 sm:gap-3">
             
             <!-- 1. Total Aset Terdaftar -->
-            <div onclick="filterMasterFromDashboard('ALL')" class="kpi-asset-card relative overflow-hidden bg-white p-2.5 sm:p-4 rounded-2xl border border-sky-100 shadow-sm hover:border-astra-400 hover:shadow-md transition cursor-pointer group min-h-[94px] sm:min-h-[136px] flex flex-col justify-between gap-2" style="background-image: url('assets/bg-card-total.png'); background-size: cover; background-position: bottom right; background-repeat: no-repeat;">
-                <div class="relative z-10 flex items-center gap-1.5 sm:gap-3">
-                    <img src="assets/icon-total-aset.png" alt="Total Aset" class="w-7 h-7 sm:w-11 sm:h-11 rounded-full shrink-0 group-hover:scale-105 transition-transform">
+            <div onclick="filterMasterFromDashboard('ALL')" class="kpi-asset-card relative overflow-hidden bg-white p-2.5 sm:p-3.5 rounded-2xl border border-sky-100 shadow-sm hover:border-astra-400 hover:shadow-md transition cursor-pointer group min-h-[86px] sm:min-h-[112px] flex flex-col justify-between gap-1.5" style="background-image: url('assets/bg-card-total.png'); background-size: cover; background-position: bottom right; background-repeat: no-repeat;">
+                <div class="relative z-10 flex items-center gap-1.5 sm:gap-2.5">
+                    <img src="assets/icon-total-aset.png" alt="Total Aset" class="w-7 h-7 sm:w-10 sm:h-10 rounded-full shrink-0 group-hover:scale-105 transition-transform">
                     <div class="min-w-0">
                         <p class="text-[10px] sm:text-sm font-bold text-slate-800 group-hover:text-astra-700 leading-tight transition">Total Aset Terdaftar</p>
                         <p id="labelFilterDesc" class="hidden sm:block text-[11px] text-slate-500 font-medium truncate mt-0.5">Master Data Internal</p>
@@ -389,41 +389,41 @@
                 </div>
                 <div class="relative z-10">
                     <div class="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
-                        <h3 id="cardTotalAsset" class="text-lg sm:text-[2.1rem] font-black text-slate-900 tracking-tight leading-none">0</h3>
-                        <span class="text-[10px] sm:text-base font-bold text-slate-700">Unit</span>
+                        <h3 id="cardTotalAsset" class="text-lg sm:text-[1.95rem] font-black text-slate-900 tracking-tight leading-none">0</h3>
+                        <span class="text-[10px] sm:text-sm font-bold text-slate-700">Unit</span>
                     </div>
                 </div>
             </div>
 
             <!-- 2. Aset Terverifikasi -->
-            <div onclick="filterMasterFromDashboard('SCANNED')" class="kpi-asset-card relative overflow-hidden bg-white p-2.5 sm:p-4 rounded-2xl border border-emerald-100 shadow-sm hover:border-emerald-400 hover:shadow-md transition cursor-pointer group min-h-[94px] sm:min-h-[136px] flex flex-col justify-between gap-2" style="background-image: url('assets/bg-card-verifikasi.png'); background-size: cover; background-position: bottom right; background-repeat: no-repeat;">
-                <div class="relative z-10 flex items-center gap-1.5 sm:gap-3">
-                    <img src="assets/icon-terverifikasi.png" alt="Aset Terverifikasi" class="w-7 h-7 sm:w-11 sm:h-11 rounded-full shrink-0 group-hover:scale-105 transition-transform">
+            <div onclick="filterMasterFromDashboard('SCANNED')" class="kpi-asset-card relative overflow-hidden bg-white p-2.5 sm:p-3.5 rounded-2xl border border-emerald-100 shadow-sm hover:border-emerald-400 hover:shadow-md transition cursor-pointer group min-h-[86px] sm:min-h-[112px] flex flex-col justify-between gap-1.5" style="background-image: url('assets/bg-card-verifikasi.png'); background-size: cover; background-position: bottom right; background-repeat: no-repeat;">
+                <div class="relative z-10 flex items-center gap-1.5 sm:gap-2.5">
+                    <img src="assets/icon-terverifikasi.png" alt="Aset Terverifikasi" class="w-7 h-7 sm:w-10 sm:h-10 rounded-full shrink-0 group-hover:scale-105 transition-transform">
                     <p class="text-[9.5px] sm:text-sm font-bold text-slate-800 group-hover:text-emerald-700 leading-tight tracking-tight transition">Aset Terverifikasi</p>
                 </div>
                 <div class="relative z-10">
                     <div class="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
-                        <h3 id="cardScannedAsset" class="text-lg sm:text-[2.1rem] font-black text-emerald-800 tracking-tight leading-none">0</h3>
-                        <span class="text-[10px] sm:text-base font-bold text-slate-700">Unit</span>
+                        <h3 id="cardScannedAsset" class="text-lg sm:text-[1.95rem] font-black text-emerald-800 tracking-tight leading-none">0</h3>
+                        <span class="text-[10px] sm:text-sm font-bold text-slate-700">Unit</span>
                     </div>
-                    <p class="text-[9px] sm:text-xs font-bold text-emerald-600 mt-1 sm:mt-1.5 leading-tight">
+                    <p class="text-[9px] sm:text-xs font-bold text-emerald-600 mt-1 leading-tight">
                         <span id="cardScannedPct">0%</span> dari total aset
                     </p>
                 </div>
             </div>
 
             <!-- 3. Belum Di-scan -->
-            <div onclick="filterMasterFromDashboard('PENDING')" class="kpi-asset-card relative overflow-hidden bg-white p-2.5 sm:p-4 rounded-2xl border border-rose-100 shadow-sm hover:border-daihatsu-400 hover:shadow-md transition cursor-pointer group min-h-[94px] sm:min-h-[136px] flex flex-col justify-between gap-2" style="background-image: url('assets/bg-card-belum.png'); background-size: cover; background-position: bottom right; background-repeat: no-repeat;">
-                <div class="relative z-10 flex items-center gap-1.5 sm:gap-3">
-                    <img src="assets/icon-belum-scan.png" alt="Belum Di-scan" class="w-7 h-7 sm:w-11 sm:h-11 rounded-full shrink-0 group-hover:scale-105 transition-transform">
+            <div onclick="filterMasterFromDashboard('PENDING')" class="kpi-asset-card relative overflow-hidden bg-white p-2.5 sm:p-3.5 rounded-2xl border border-rose-100 shadow-sm hover:border-daihatsu-400 hover:shadow-md transition cursor-pointer group min-h-[86px] sm:min-h-[112px] flex flex-col justify-between gap-1.5" style="background-image: url('assets/bg-card-belum.png'); background-size: cover; background-position: bottom right; background-repeat: no-repeat;">
+                <div class="relative z-10 flex items-center gap-1.5 sm:gap-2.5">
+                    <img src="assets/icon-belum-scan.png" alt="Belum Di-scan" class="w-7 h-7 sm:w-10 sm:h-10 rounded-full shrink-0 group-hover:scale-105 transition-transform">
                     <p class="text-[10px] sm:text-sm font-bold text-slate-800 group-hover:text-daihatsu-700 leading-tight transition">Belum Di-scan</p>
                 </div>
                 <div class="relative z-10">
                     <div class="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
-                        <h3 id="cardPendingAsset" class="text-lg sm:text-[2.1rem] font-black text-daihatsu-700 tracking-tight leading-none">0</h3>
-                        <span class="text-[10px] sm:text-base font-bold text-slate-700">Unit</span>
+                        <h3 id="cardPendingAsset" class="text-lg sm:text-[1.95rem] font-black text-daihatsu-700 tracking-tight leading-none">0</h3>
+                        <span class="text-[10px] sm:text-sm font-bold text-slate-700">Unit</span>
                     </div>
-                    <p class="text-[9px] sm:text-xs font-bold text-daihatsu-600 mt-1 sm:mt-1.5 leading-tight">
+                    <p class="text-[9px] sm:text-xs font-bold text-daihatsu-600 mt-1 leading-tight">
                         <span id="cardPendingPct">0%</span> sisa target opname
                     </p>
                 </div>
@@ -432,11 +432,11 @@
         </section>
 
         <!-- INSIGHT SECTION: 2 Kolom (Kondisi Fisik & Live Activity Feed) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
             
             <!-- Kolom Kiri (2 Span): Visual Grafik & Analisis Kondisi Aset -->
-            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-5 shadow-xs space-y-3 sm:space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-2.5 sm:pb-3.5 gap-2">
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-2.5 sm:space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-2 sm:pb-2.5 gap-2">
                     <div>
                         <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                             <i class="fa-solid fa-chart-pie text-astra-600"></i>
@@ -494,34 +494,34 @@
                 </div>
 
                 <!-- 2. KARTU DETAIL STATISTIK KONDISI (Dibuat Interaktif Bisa Diklik) -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                    <div onclick="filterMasterFromCondition('Baik')" class="bg-emerald-50/60 border border-emerald-100 p-3.5 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 pt-1">
+                    <div onclick="filterMasterFromCondition('Baik')" class="bg-emerald-50/60 border border-emerald-100 p-2.5 sm:p-3 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
                         <span class="text-[10px] font-bold text-emerald-700 uppercase block group-hover:underline">Kondisi Baik</span>
-                        <h4 id="insightGood" class="text-xl font-black text-emerald-600 mt-1">0</h4>
+                        <h4 id="insightGood" class="text-xl font-black text-emerald-600 mt-0.5">0</h4>
                         <span class="text-[10px] text-emerald-600/80 font-medium">Normal / Aman</span>
                     </div>
-                    <div onclick="filterMasterFromCondition('Rusak Ringan')" class="bg-amber-50/60 border border-amber-100 p-3.5 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
+                    <div onclick="filterMasterFromCondition('Rusak Ringan')" class="bg-amber-50/60 border border-amber-100 p-2.5 sm:p-3 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
                         <span class="text-[10px] font-bold text-amber-700 uppercase block group-hover:underline">Rusak Ringan</span>
-                        <h4 id="insightLight" class="text-xl font-black text-amber-600 mt-1">0</h4>
+                        <h4 id="insightLight" class="text-xl font-black text-amber-600 mt-0.5">0</h4>
                         <span class="text-[10px] text-amber-600/80 font-medium">Perlu Perbaikan</span>
                     </div>
-                    <div onclick="filterMasterFromCondition('Rusak Berat')" class="bg-rose-50/60 border border-rose-100 p-3.5 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
+                    <div onclick="filterMasterFromCondition('Rusak Berat')" class="bg-rose-50/60 border border-rose-100 p-2.5 sm:p-3 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
                         <span class="text-[10px] font-bold text-rose-700 uppercase block group-hover:underline">Rusak Berat</span>
-                        <h4 id="insightHeavy" class="text-xl font-black text-rose-600 mt-1">0</h4>
+                        <h4 id="insightHeavy" class="text-xl font-black text-rose-600 mt-0.5">0</h4>
                         <span class="text-[10px] text-rose-600/80 font-medium">Ganti Unit / Write-off</span>
                     </div>
-                    <div onclick="filterMasterFromCondition('Hilang')" class="bg-slate-100 border border-slate-200 p-3.5 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
+                    <div onclick="filterMasterFromCondition('Hilang')" class="bg-slate-100 border border-slate-200 p-2.5 sm:p-3 rounded-xl text-center shadow-2xs hover:shadow-md transition cursor-pointer group">
                         <span class="text-[10px] font-bold text-slate-700 uppercase block group-hover:underline">Hilang</span>
-                        <h4 id="insightLost" class="text-xl font-black text-slate-800 mt-1">0</h4>
+                        <h4 id="insightLost" class="text-xl font-black text-slate-800 mt-0.5">0</h4>
                         <span class="text-[10px] text-slate-500 font-medium">Tidak Ditemukan</span>
                     </div>
                 </div>
             </div>
 
             <!-- Kolom Kanan (1 Span): Live Activity Feed (3 Scan Terakhir) -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
                         <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                             <i class="fa-solid fa-bolt text-amber-500"></i>
                             <span>Aktivitas Scan Terakhir</span>
@@ -530,15 +530,15 @@
                     </div>
 
                     <!-- Container List Feed -->
-                    <div id="liveActivityFeed" class="space-y-2.5">
+                    <div id="liveActivityFeed" class="space-y-2">
                         <!-- Terisi otomatis via JS -->
-                        <div class="text-center py-6 text-slate-400 text-xs">
+                        <div class="text-center py-4 text-slate-400 text-xs">
                             Belum ada aktivitas scan hari ini.
                         </div>
                     </div>
                 </div>
 
-                <div class="pt-3 border-t border-slate-100 mt-4 text-center">
+                <div class="pt-2.5 border-t border-slate-100 mt-3 text-center">
                     <button onclick="switchView('history')" class="text-xs font-bold text-astra-600 hover:text-astra-700 transition flex items-center justify-center gap-1 mx-auto">
                         <span>Lihat Seluruh Riwayat Log</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
@@ -551,10 +551,10 @@
     </main>
 
     <!-- VIEW 2: DAFTAR MASTER DATA ASET -->
-    <main id="masterDataView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 hidden">
+    <main id="masterDataView" class="flex-grow max-w-[1440px] w-full mx-auto px-2.5 sm:px-4 lg:px-5 py-2.5 sm:py-3.5 space-y-3 hidden">
         <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <!-- Header Card Master Aset yang Responsif -->
-            <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col gap-3.5">
+            <div class="p-3 sm:p-4 border-b border-slate-200 flex flex-col gap-2.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                         <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
@@ -620,10 +620,10 @@
     </main>
     
    <!-- VIEW 3: RIWAYAT SCAN ASET -->
-    <main id="auditHistoryView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 hidden">
+    <main id="auditHistoryView" class="flex-grow max-w-[1440px] w-full mx-auto px-2.5 sm:px-4 lg:px-5 py-2.5 sm:py-3.5 space-y-3 hidden">
         
         <!-- Statistik Grid yang Otomatis Menyesuaikan Layar -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
             <div class="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-xs">
                 <p class="text-[10px] sm:text-xs font-semibold text-slate-400 uppercase">Total Pemindaian</p>
                 <h3 id="histStatTotal" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5 sm:mt-1">0</h3>
@@ -718,7 +718,7 @@
     </main>
 
     <!-- VIEW: HALAMAN KHUSUS FILTER KARTU DASHBOARD (TERSCAN / BELUM DISCAN) -->
-    <main id="scannedAssetView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 hidden">
+    <main id="scannedAssetView" class="flex-grow max-w-[1440px] w-full mx-auto px-2.5 sm:px-4 lg:px-5 py-2.5 sm:py-3.5 space-y-3 hidden">
 
         <!-- Tombol Kembali ke Dashboard (Praktis untuk Desktop & Mobile) -->
         <div>
@@ -729,7 +729,7 @@
         </div>
         
         <!-- Header Info Banner -->
-        <div id="filterViewBanner" class="bg-gradient-to-r from-slate-900 via-astra-900 to-slate-950 text-white rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all border border-slate-700/60">
+        <div id="filterViewBanner" class="bg-gradient-to-r from-slate-900 via-astra-900 to-slate-950 text-white rounded-2xl p-3.5 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all border border-slate-700/60">
             <div class="space-y-1">
                 <span id="filterViewBadge" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-daihatsu-300 bg-daihatsu-950/80 px-3 py-1 rounded-full inline-flex items-center gap-1.5 border border-daihatsu-500/40 shadow-xs">
                     <i class="fa-solid fa-filter text-[10px]"></i> Filtered Asset View
@@ -780,10 +780,10 @@
     </main>
     
     <!-- VIEW 4: REKAPITULASI CABANG & RUANGAN -->
-    <main id="recapView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 hidden">
+    <main id="recapView" class="flex-grow max-w-[1440px] w-full mx-auto px-2.5 sm:px-4 lg:px-5 py-2.5 sm:py-3.5 space-y-3 hidden">
         
         <!-- Header Card Rekap yang Responsif (Fleksibel saat layar dibelah dua) -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs flex flex-col gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs flex flex-col gap-3">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base sm:text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -814,16 +814,16 @@
         </div>
 
         <!-- Statistik Summary Bar (Grid otomatis menyesuaikan 2 kolom di HP, 4 kolom di Desktop) -->
-        <div id="recapSummaryBar" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+        <div id="recapSummaryBar" class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3"></div>
         
-        <div class="space-y-4 sm:space-y-6" id="recapBranchCards"></div>
+        <div class="space-y-3 sm:space-y-4" id="recapBranchCards"></div>
     </main>
 
     <!-- VIEW 5: PENGATURAN SISTEM & PROFIL -->
-    <main id="settingsView" class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-6 hidden">
+    <main id="settingsView" class="flex-grow max-w-[1440px] w-full mx-auto px-2.5 sm:px-4 lg:px-5 py-2.5 sm:py-4 space-y-3.5 hidden">
         
         <!-- Header Banner Pengaturan -->
-        <div class="bg-gradient-to-r from-slate-900 via-astra-800 to-daihatsu-900 text-white rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-gradient-to-r from-slate-900 via-astra-800 to-daihatsu-900 text-white rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-daihatsu-300 bg-daihatsu-900/80 px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 border border-daihatsu-500/30">
                     <i class="fa-solid fa-gear text-[10px]"></i> Konfigurasi Sistem
@@ -838,13 +838,13 @@
         </div>
 
         <!-- Grid Pengaturan Utama -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-4">
             
             <!-- Kolom Kiri & Tengah: Sesi Aktif & Ubah Kata Sandi (2 Span) -->
-            <div class="lg:col-span-2 space-y-5">
+            <div class="lg:col-span-2 space-y-3 sm:space-y-4">
                 
                 <!-- 1. KARTU SESI PETUGAS AKTIF -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                             <i class="fa-solid fa-user-shield text-astra-600"></i>
@@ -875,7 +875,7 @@
                 </div>
 
                 <!-- 1B. KARTU INSTALL APLIKASI PWA (MOBILE & DESKTOP) -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                             <i class="fa-solid fa-mobile-screen-button text-daihatsu-600"></i>
@@ -903,7 +903,7 @@
                 </div>
 
                 <!-- 2. KARTU UBAH KATA SANDI (DENGAN IKON MATA) -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3">
                     <div class="border-b border-slate-100 pb-3">
                         <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
                             <i class="fa-solid fa-key text-astra-600"></i>
@@ -949,8 +949,8 @@
             </div>
 
             <!-- Kolom Kanan: Sinkronisasi Server -->
-            <div class="space-y-5">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4 flex flex-col justify-between h-full">
+            <div class="space-y-3 sm:space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 space-y-3 flex flex-col justify-between h-full">
                     <div>
                         <div class="border-b border-slate-100 pb-3 mb-4">
                             <h3 class="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
