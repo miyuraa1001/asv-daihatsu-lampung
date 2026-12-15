@@ -62,16 +62,18 @@
 </head>
 <body class="sidebar-collapsed bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden pb-16 sm:pb-0">
 
-    <!-- Toast Notification -->
-    <div id="toastBox" class="fixed top-3 left-3 right-3 sm:top-5 sm:right-5 sm:left-auto z-[999] transform -translate-y-32 transition-transform duration-300 ease-out max-w-sm w-full mx-auto sm:mx-0">
-        <div id="toastContent" class="bg-slate-900 text-white p-3.5 sm:p-4 rounded-xl shadow-2xl flex items-start space-x-3 border border-slate-700">
-            <div id="toastIcon" class="text-emerald-400 mt-0.5 text-lg"><i class="fa-solid fa-circle-check"></i></div>
-            <div class="flex-1 min-w-0">
-                <p id="toastTitle" class="font-bold text-xs sm:text-sm">Notifikasi</p>
-                <p id="toastMessage" class="text-xs text-slate-300 mt-0.5 leading-relaxed truncate sm:whitespace-normal">Pesan tersimpan.</p>
+    <!-- Toast Notification (Compact Modern Pill — Anti-Overflow Mobile & Desktop) -->
+    <div id="toastBox" class="fixed top-2.5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-4 sm:top-4 z-[1200] w-[calc(100%-1.5rem)] max-w-[320px] pointer-events-none opacity-0 -translate-y-4 transition-all duration-200 ease-out">
+        <div id="toastContent" class="pointer-events-auto bg-white/95 backdrop-blur-md text-slate-800 px-3 py-2 rounded-2xl shadow-xl shadow-slate-900/15 flex items-center gap-2.5 border border-slate-200/90">
+            <div id="toastIcon" class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs">
+                <i class="fa-solid fa-circle-check"></i>
             </div>
-            <button onclick="hideToast()" class="text-slate-400 hover:text-white p-1">
-                <i class="fa-solid fa-xmark text-sm"></i>
+            <div class="flex-1 min-w-0">
+                <p id="toastTitle" class="font-bold text-[11px] text-slate-900 leading-tight truncate">Notifikasi</p>
+                <p id="toastMessage" class="text-[10.5px] text-slate-500 mt-0.5 leading-snug line-clamp-2">Pesan tersimpan.</p>
+            </div>
+            <button type="button" onclick="hideToast()" aria-label="Tutup notifikasi" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center shrink-0 transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-xs"></i>
             </button>
         </div>
     </div>

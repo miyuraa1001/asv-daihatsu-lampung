@@ -93,28 +93,40 @@ function showToast(title, message, type = 'success') {
     safeSetText('toastMessage', message);
 
     const iconEl = document.getElementById('toastIcon');
+    const contentEl = document.getElementById('toastContent');
     if (iconEl) {
         if (type === 'success') {
-            iconEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+            iconEl.className = 'w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 text-xs';
+            iconEl.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            if (contentEl) contentEl.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-slate-800 px-3 py-2 rounded-2xl shadow-xl shadow-slate-900/15 flex items-center gap-2.5 border border-emerald-200/80';
         } else if (type === 'warning') {
-            iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400"></i>';
+            iconEl.className = 'w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 text-xs';
+            iconEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            if (contentEl) contentEl.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-slate-800 px-3 py-2 rounded-2xl shadow-xl shadow-slate-900/15 flex items-center gap-2.5 border border-amber-200/80';
+        } else if (type === 'error') {
+            iconEl.className = 'w-7 h-7 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 text-xs';
+            iconEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+            if (contentEl) contentEl.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-slate-800 px-3 py-2 rounded-2xl shadow-xl shadow-slate-900/15 flex items-center gap-2.5 border border-rose-200/80';
         } else {
-            iconEl.innerHTML = '<i class="fa-solid fa-circle-info text-astra-400"></i>';
+            iconEl.className = 'w-7 h-7 rounded-xl bg-astra-50 text-astra-600 flex items-center justify-center shrink-0 text-xs';
+            iconEl.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            if (contentEl) contentEl.className = 'pointer-events-auto bg-white/95 backdrop-blur-md text-slate-800 px-3 py-2 rounded-2xl shadow-xl shadow-slate-900/15 flex items-center gap-2.5 border border-sky-200/80';
         }
     }
 
     clearTimeout(toastTimeout);
-    toastBox.classList.remove('-translate-y-32');
-    toastBox.classList.add('translate-y-0');
+    toastBox.classList.remove('opacity-0', '-translate-y-4');
+    toastBox.classList.add('opacity-100', 'translate-y-0');
 
-    toastTimeout = setTimeout(() => { hideToast(); }, 3500);
+    const duration = type === 'info' ? 2400 : 3000;
+    toastTimeout = setTimeout(() => { hideToast(); }, duration);
 }
 
 function hideToast() {
     const toastBox = document.getElementById('toastBox');
     if (toastBox) {
-        toastBox.classList.remove('translate-y-0');
-        toastBox.classList.add('-translate-y-32');
+        toastBox.classList.remove('opacity-100', 'translate-y-0');
+        toastBox.classList.add('opacity-0', '-translate-y-4');
     }
 }
 
