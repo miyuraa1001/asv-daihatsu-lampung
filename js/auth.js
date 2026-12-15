@@ -2,21 +2,22 @@
 // AUTHENTICATION — Login, Logout, Sesi Petugas, & Ubah Kata Sandi
 // ============================================================
 
-// Buka Modal Login & Auto-fill jika "Ingat Saya" aktif
+// Buka Modal Login & Auto-fill NPK jika "Ingat NPK Saya" aktif (tanpa menyimpan password plaintext)
 function openLoginModal() {
     const modal = document.getElementById('loginModal');
     if (modal) modal.classList.remove('hidden');
 
+    // Bersihkan sisa penyimpanan password plaintext lama demi keamanan
+    localStorage.removeItem('asv_remember_pass');
+
     const savedUser = localStorage.getItem('asv_remember_user');
-    const savedPass = localStorage.getItem('asv_remember_pass');
-    
     const rememberCheckbox = document.getElementById('rememberMe');
     const usernameInput = document.getElementById('loginUsername');
     const passwordInput = document.getElementById('loginPassword');
 
     if (savedUser && usernameInput) usernameInput.value = savedUser;
-    if (savedPass && passwordInput) passwordInput.value = savedPass;
-    if ((savedUser || savedPass) && rememberCheckbox) rememberCheckbox.checked = true;
+    if (passwordInput) passwordInput.value = '';
+    if (savedUser && rememberCheckbox) rememberCheckbox.checked = true;
 
     setTimeout(() => {
         if (usernameInput && !usernameInput.value) {
@@ -88,18 +89,18 @@ function handleLoginSubmit(e) {
         }
 
         if (response && response.success) {
-            // Logika "Ingat Saya": Simpan atau Hapus dari localStorage
+            // Logika "Ingat NPK Saya": Hanya simpan NPK, jangan pernah simpan password plaintext di localStorage
+            localStorage.removeItem('asv_remember_pass');
             if (rememberMe) {
                 localStorage.setItem('asv_remember_user', username);
-                localStorage.setItem('asv_remember_pass', password);
             } else {
                 localStorage.removeItem('asv_remember_user');
-                localStorage.removeItem('asv_remember_pass');
             }
 
             const currentUser = {
                 name: response.user.nama,
                 npk: response.user.npk,
+                sessionToken: response.sessionToken || '',
                 loginTime: new Date().toISOString()
             };
 
@@ -109,6 +110,11 @@ function handleLoginSubmit(e) {
             closeLoginModal(true);
             if (typeof playBeepSound === 'function') playBeepSound('success');
             showToast('Berhasil Masuk', `Selamat datang, ${response.user.nama}!`, 'success');
+
+            // Muat data dari server setelah login berhasil
+            if (typeof fetchDataFromBackend === 'function') {
+                fetchDataFromBackend();
+            }
 
         } else {
             if (typeof playBeepSound === 'function') playBeepSound('error');
@@ -274,7 +280,7 @@ function handleChangePasswordSubmit(e) {
 
     fetch(PROXY_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify({
             action: "updatePassword",
             npk: currentUser.npk,
@@ -282,12 +288,16 @@ function handleChangePasswordSubmit(e) {
             newPassword: newPassword
         })
     })
-    .then(res => res.json())
+    .then(res => {
+        if (handleUnauthorizedResponse(res.status)) return null;
+        return res.json();
+    })
     .then(res => {
         if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Simpan Kata Sandi Baru</span>`;
         }
+        if (!res) return;
 
         if (res && res.success) {
             showToast('Berhasil!', res.message, 'success');

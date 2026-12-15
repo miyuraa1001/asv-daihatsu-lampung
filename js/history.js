@@ -190,6 +190,7 @@ function exportHistoryToExcel() {
 }
 
 function deleteSingleLog(assetId, subNumber) {
+    if (!requireAuthSession()) return;
     askConfirm(
         'Hapus Log Riwayat',
         `Apakah Anda yakin ingin menghapus log untuk Aset ID ${assetId}? Data akan dihapus permanen dari Google Spreadsheet.`,
@@ -198,15 +199,19 @@ function deleteSingleLog(assetId, subNumber) {
 
             fetch(PROXY_API_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getAuthHeaders(true),
                 body: JSON.stringify({
                     action: "deleteLog",
                     assetId: assetId,
                     subNumber: subNumber
                 })
             })
-            .then(res => res.json())
             .then(res => {
+                if (handleUnauthorizedResponse(res.status)) return null;
+                return res.json();
+            })
+            .then(res => {
+                if (!res) return;
                 if (res.status === "success") {
                     historyLogs = historyLogs.filter(h => !(String(h.assetId) === String(assetId) && String(h.subNumber || '0') === String(subNumber || '0')));
                     renderHistoryTable();
@@ -228,6 +233,7 @@ function deleteSingleLog(assetId, subNumber) {
 }
 
 function requestClearAllHistory() {
+    if (!requireAuthSession()) return;
     askConfirm(
         'Hapus Semua Riwayat Stock Opname',
         'Apakah Anda yakin ingin membersihkan seluruh log riwayat? Data di Google Spreadsheet akan ikut terhapus permanen.',
@@ -236,11 +242,15 @@ function requestClearAllHistory() {
 
             fetch(PROXY_API_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getAuthHeaders(true),
                 body: JSON.stringify({ action: "clearAllLogs" })
             })
-            .then(res => res.json())
             .then(res => {
+                if (handleUnauthorizedResponse(res.status)) return null;
+                return res.json();
+            })
+            .then(res => {
+                if (!res) return;
                 if (res.status === "success") {
                     historyLogs = [];
                     renderHistoryTable();

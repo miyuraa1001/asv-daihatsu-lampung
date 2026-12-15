@@ -6,11 +6,17 @@
 function renderKPIs() {
     const branchVal = safeGetValue('branchSelector', 'ALL');
     
-    // Filter aset berdasarkan cabang aktif
-    const scopedAssets = branchVal === 'ALL' ? assets : assets.filter(a => a.cabang.startsWith(branchVal) || branchVal.startsWith(a.cabang));
+    // Filter aset berdasarkan cabang aktif (null-safe)
+    const scopedAssets = branchVal === 'ALL' ? assets : assets.filter(a => {
+        const c = String(a.cabang || '');
+        return c.startsWith(branchVal) || branchVal.startsWith(c);
+    });
     
-    // Filter log riwayat berdasarkan cabang aktif
-    const scopedLogs = branchVal === 'ALL' ? historyLogs : historyLogs.filter(h => h.cabang.startsWith(branchVal) || branchVal.startsWith(h.cabang));
+    // Filter log riwayat berdasarkan cabang aktif (null-safe)
+    const scopedLogs = branchVal === 'ALL' ? historyLogs : historyLogs.filter(h => {
+        const c = String(h.cabang || '');
+        return c.startsWith(branchVal) || branchVal.startsWith(c);
+    });
 
     const totalAsset = scopedAssets.length;
     
@@ -147,14 +153,14 @@ function renderKPIs() {
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 flex items-center justify-between gap-3 text-xs">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-2">
-                                <p class="font-bold text-slate-900 truncate font-mono text-xs">${log.assetId}</p>
-                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 shrink-0">${log.subNumber || '0'}</span>
+                                <p class="font-bold text-slate-900 truncate font-mono text-xs">${escapeHtml(log.assetId)}</p>
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 shrink-0">${escapeHtml(log.subNumber || '0')}</span>
                             </div>
-                            <p class="text-[11px] text-slate-500 truncate mt-0.5">${log.deskripsi || '-'}</p>
+                            <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(log.deskripsi || '-')}</p>
                         </div>
                         <div class="text-right shrink-0">
-                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded font-mono block">${displayTime}</span>
-                            <span class="text-[10px] text-slate-400 font-semibold mt-1 block">${log.lokasiOpname || log.lokasiSap || '-'}</span>
+                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded font-mono block">${escapeHtml(displayTime)}</span>
+                            <span class="text-[10px] text-slate-400 font-semibold mt-1 block">${escapeHtml(log.lokasiOpname || log.lokasiSap || '-')}</span>
                         </div>
                     </div>
                 `;
@@ -484,16 +490,18 @@ function renderDynamicFilteredTable() {
             tr.className = "hover:bg-slate-50 transition border-b border-slate-100 text-xs";
 
             if (activeDashboardFilterType === 'PENDING') {
+                const safeId = escapeHtml(item.id);
+                const safeSub = escapeHtml(item.subNumber || '0');
                 tr.innerHTML = `
                     <td class="py-2.5 px-3 text-center font-mono text-slate-400 font-bold">${index + 1}</td>
-                    <td class="py-2.5 px-3 font-mono font-bold text-slate-900">${item.id}</td>
-                    <td class="py-2.5 px-3 font-mono text-slate-600">${item.subNumber || '0'}</td>
-                    <td class="py-2.5 px-3 font-semibold text-slate-700">${item.cabang}</td>
-                    <td class="py-2.5 px-3 font-semibold text-slate-800">${item.deskripsi}</td>
-                    <td class="py-2.5 px-3 font-mono text-slate-500 text-[11px]">${item.capitalizedOn || '-'}</td>
-                    <td class="py-2.5 px-3"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono text-[11px]">${item.lokasi}</span></td>
+                    <td class="py-2.5 px-3 font-mono font-bold text-slate-900">${safeId}</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-600">${safeSub}</td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-700">${escapeHtml(item.cabang)}</td>
+                    <td class="py-2.5 px-3 font-semibold text-slate-800">${escapeHtml(item.deskripsi)}</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-500 text-[11px]">${escapeHtml(item.capitalizedOn || '-')}</td>
+                    <td class="py-2.5 px-3"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono text-[11px]">${escapeHtml(item.lokasi)}</span></td>
                     <td class="py-2.5 px-3 text-center">
-                        <button onclick='openOpnameModal({"id": "${item.id}", "subNumber": "${item.subNumber || '0'}", "cabang": "${item.cabang}", "deskripsi": "${item.deskripsi.replace(/'/g, "\\'")}", "lokasi": "${item.lokasi}"}, "Manual")' class="bg-daihatsu-50 hover:bg-daihatsu-100 text-daihatsu-700 border border-daihatsu-200 px-2.5 py-1 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 shadow-2xs">
+                        <button type="button" data-id="${safeId}" data-sub="${safeSub}" onclick="openOpnameById(this.dataset.id, this.dataset.sub, 'Manual')" class="bg-daihatsu-50 hover:bg-daihatsu-100 text-daihatsu-700 border border-daihatsu-200 px-2.5 py-1 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 shadow-2xs">
                             <i class="fa-solid fa-clipboard-check"></i>
                             <span>Opname</span>
                         </button>

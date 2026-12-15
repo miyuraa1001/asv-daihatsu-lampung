@@ -153,8 +153,10 @@ function handleCompressedPhoto(event) {
 
 function clearEvidencePhoto() {
     activeEvidencePhoto = null;
-    const fileInput = document.getElementById('opnameFotoInput');
-    if (fileInput) fileInput.value = "";
+    const cameraInput = document.getElementById('opnameCameraInput');
+    if (cameraInput) cameraInput.value = "";
+    const legacyInput = document.getElementById('opnameFotoInput');
+    if (legacyInput) legacyInput.value = "";
     const previewContainer = document.getElementById('temuanPreviewContainer');
     if (previewContainer) previewContainer.classList.add('hidden');
     const btnRemove = document.getElementById('btnRemoveFoto');
@@ -267,20 +269,33 @@ function saveOpnameVerification() {
         keterangan: keterangan || "-"
     };
 
-    // Aman tanpa hardcode token di frontend
+    if (!requireAuthSession()) return;
+
+    // Aman tanpa hardcode token di frontend + validasi sesi & respons server
     fetch(PROXY_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify({ 
             action: "addLog", 
             data: newHistoryLog 
         })
     })
-    .then(res => res.json())
+    .then(res => {
+        if (handleUnauthorizedResponse(res.status)) return null;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+    })
     .then(res => {
         if (saveBtn) {
             saveBtn.disabled = false;
             saveBtn.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Simpan Log Opname`;
+        }
+        if (!res) return;
+
+        if (res.status !== "success") {
+            playBeepSound('error');
+            showToast('Gagal Simpan', res.message || 'Server menolak penyimpanan log opname.', 'error');
+            return;
         }
 
         closeOpnameModal();
@@ -296,15 +311,12 @@ function saveOpnameVerification() {
         }
     })
     .catch(err => {
+        console.error('Save Opname Error:', err);
         if (saveBtn) {
             saveBtn.disabled = false;
             saveBtn.innerHTML = `<i class="fa-solid fa-check mr-1"></i> Simpan Log Opname`;
         }
-        closeOpnameModal();
-        historyLogs.unshift(newHistoryLog);
-        renderKPIs();
-        renderHistoryTable();
-        renderRecapView();
-        showToast('Tersimpan Lokal', `Data dicatat di perangkat.`, 'info');
+        playBeepSound('error');
+        showToast('Gagal Terhubung', 'Data belum tersimpan ke server. Periksa koneksi internet lalu coba lagi.', 'error');
     });
 }

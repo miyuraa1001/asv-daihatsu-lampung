@@ -12,6 +12,76 @@ function safeGetValue(id, fallback = '') {
     return el ? el.value : fallback;
 }
 
+// Sanitasi HTML untuk mencegah Stored XSS pada render tabel & card
+function escapeHtml(value) {
+    return String(value === null || value === undefined ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+// Helper Sesi Autentikasi & Header API
+function getActiveSessionToken() {
+    try {
+        const raw = localStorage.getItem('asv_active_user');
+        if (!raw) return '';
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.sessionToken ? String(parsed.sessionToken) : '';
+    } catch (e) {
+        return '';
+    }
+}
+
+function getAuthHeaders(includeJson = true) {
+    const headers = {};
+    if (includeJson) headers['Content-Type'] = 'application/json';
+    const token = getActiveSessionToken();
+    if (token) headers['X-ASV-Session'] = token;
+    return headers;
+}
+
+function requireAuthSession() {
+    const token = getActiveSessionToken();
+    if (!token) {
+        localStorage.removeItem('asv_active_user');
+        if (typeof updateActiveUserUI === 'function') updateActiveUserUI(null);
+        showToast('Sesi Diperlukan', 'Silakan masuk/login terlebih dahulu.', 'warning');
+        if (typeof openLoginModal === 'function') openLoginModal();
+        return false;
+    }
+    return true;
+}
+
+function handleUnauthorizedResponse(status) {
+    if (status === 401) {
+        localStorage.removeItem('asv_active_user');
+        if (typeof updateActiveUserUI === 'function') updateActiveUserUI(null);
+        showToast('Sesi Berakhir', 'Sesi login Anda telah habis. Silakan masuk kembali.', 'warning');
+        if (typeof openLoginModal === 'function') openLoginModal();
+        return true;
+    }
+    return false;
+}
+
+// Buka modal opname secara aman dari tabel tanpa menyisipkan JSON mentah di onclick
+function openOpnameById(assetId, subNumber = '0', method = 'Manual') {
+    const targetId = String(assetId || '').trim().toLowerCase();
+    const targetSub = String(subNumber !== undefined && subNumber !== '' ? subNumber : '0').trim().toLowerCase();
+    const found = assets.find(a => {
+        const aId = String(a.id || a['ID Asset'] || '').trim().toLowerCase();
+        const aSub = String(a.subNumber !== undefined && a.subNumber !== '' ? a.subNumber : (a['Sub-Number'] || '0')).trim().toLowerCase();
+        return aId === targetId && aSub === targetSub;
+    }) || assets.find(a => String(a.id || a['ID Asset'] || '').trim().toLowerCase() === targetId);
+
+    if (!found) {
+        showToast('Aset Tidak Ditemukan', `Data aset ${assetId} tidak ditemukan.`, 'warning');
+        return;
+    }
+    openOpnameModal(found, method);
+}
+
 // Format Tanggal Display (Konversi mm/dd/yyyy dari Spreadsheet menjadi dd.mm.yyyy)
 function formatDisplayDate(dateInput) {
     if (!dateInput) return "-";

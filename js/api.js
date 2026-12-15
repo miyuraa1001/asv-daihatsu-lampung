@@ -3,10 +3,17 @@
 // ============================================================
 
 function loadLogsFromServer() {
-    fetch(`${PROXY_API_URL}?action=getLogs`)
-        .then(res => res.json())
+    if (!getActiveSessionToken()) return;
+    fetch(`${PROXY_API_URL}?action=getLogs`, {
+        headers: getAuthHeaders(false)
+    })
         .then(res => {
-            if (res.status === "success" && Array.isArray(res.data)) {
+            if (handleUnauthorizedResponse(res.status)) return null;
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        })
+        .then(res => {
+            if (res && res.status === "success" && Array.isArray(res.data)) {
                 historyLogs = res.data;
                 renderKPIs();
                 renderHistoryTable();
@@ -20,18 +27,22 @@ function loadLogsFromServer() {
 
 // --- BACKEND DATABASE INTEGRATION ---
 function fetchDataFromBackend() {
+    if (!getActiveSessionToken()) return;
     showToast('Sinkronisasi', 'Mengambil data dari server...', 'info');
 
     // 1. Ambil Data Master Aset
-    fetch(`${PROXY_API_URL}?action=getAssets`)
+    fetch(`${PROXY_API_URL}?action=getAssets`, {
+        headers: getAuthHeaders(false)
+    })
         .then(res => {
-            // Cek apakah response dari server berupa JSON valid atau error HTTP
+            if (handleUnauthorizedResponse(res.status)) return null;
             if (!res.ok) {
                 throw new Error(`HTTP error! status: ${res.status}`);
             }
-            return res.text(); // Ambil sebagai teks dulu untuk antisipasi HTML error
+            return res.text();
         })
         .then(text => {
+            if (text === null) return;
             try {
                 const res = JSON.parse(text);
                 if (res.status === "success" && Array.isArray(res.data)) {
@@ -56,12 +67,16 @@ function fetchDataFromBackend() {
         });
 
     // 2. Ambil Data Log Riwayat
-    fetch(`${PROXY_API_URL}?action=getLogs`)
+    fetch(`${PROXY_API_URL}?action=getLogs`, {
+        headers: getAuthHeaders(false)
+    })
         .then(res => {
+            if (handleUnauthorizedResponse(res.status)) return null;
             if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
             return res.text();
         })
         .then(text => {
+            if (text === null) return;
             try {
                 const res = JSON.parse(text);
                 if (res.status === "success" && Array.isArray(res.data)) {

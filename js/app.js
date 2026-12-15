@@ -4,20 +4,34 @@
 
 // --- INITIALIZATION ---
 window.onload = function () {
-    // Jalankan sinkronisasi otomatis setiap 8 detik di semua device
+    // Sinkronisasi otomatis setiap 10 detik hanya jika sudah login, tab aktif, dan tidak sedang membuka modal opname
     setInterval(() => {
-        // Pastikan tidak sedang dalam proses input/scan agar tidak mengganggu user
-        if (typeof loadLogsFromServer === 'function') {
-            loadLogsFromServer(true); // Parameter true agar berjalan silent tanpa memunculkan toast berlebihan
-        }
-    }, 10000); // 10000 ms = 10 detik
+        if (document.hidden) return;
+        if (!getActiveSessionToken()) return;
+        const opnameModal = document.getElementById('opnameModal');
+        if (opnameModal && !opnameModal.classList.contains('hidden')) return;
 
-    // Cek Sesi Petugas yang Tersimpan
+        if (typeof loadLogsFromServer === 'function') {
+            loadLogsFromServer(true);
+        }
+    }, 10000);
+
+    // Cek Sesi Petugas yang Tersimpan (wajib memiliki sessionToken valid)
     const savedUser = localStorage.getItem('asv_active_user');
+    let hasValidSession = false;
     if (savedUser) {
         try {
-            updateActiveUserUI(JSON.parse(savedUser));
-            closeLoginModal(true);
+            const parsedUser = JSON.parse(savedUser);
+            if (parsedUser && parsedUser.name && parsedUser.sessionToken) {
+                updateActiveUserUI(parsedUser);
+                closeLoginModal(true);
+                hasValidSession = true;
+            } else {
+                // Sesi lama sebelum upgrade keamanan token -> minta login ulang 1 kali
+                localStorage.removeItem('asv_active_user');
+                updateActiveUserUI(null);
+                openLoginModal();
+            }
         } catch (e) {
             localStorage.removeItem('asv_active_user');
             updateActiveUserUI(null);
@@ -25,23 +39,26 @@ window.onload = function () {
         }
     } else {
         updateActiveUserUI(null);
-        openLoginModal(); // Buka modal login otomatis jika belum ada sesi
+        openLoginModal();
     }
 
     // Cegah tombol Escape menutup modal login jika belum autentikasi
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
-            const activeUser = localStorage.getItem('asv_active_user');
+            const activeToken = getActiveSessionToken();
             const loginModal = document.getElementById('loginModal');
-            if (loginModal && !loginModal.classList.contains('hidden') && !activeUser) {
+            if (loginModal && !loginModal.classList.contains('hidden') && !activeToken) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         }
     });
 
-    fetchDataFromBackend();
-    
+    // Hanya tarik data dari backend jika sesi sudah terautentikasi
+    if (hasValidSession) {
+        fetchDataFromBackend();
+    }
+
     renderKPIs();
     renderTable();
     renderHistoryTable();

@@ -165,8 +165,8 @@ async function initCameraStream() {
                     <div class="text-emerald-700 font-bold flex items-center gap-1 mb-0.5">
                         <i class="fa-solid fa-circle-check"></i> Aset Ditemukan di Database!
                     </div>
-                    <p class="font-bold text-slate-900">${foundAsset.deskripsi}</p>
-                    <p class="text-[11px] text-slate-500 font-mono">Cabang: ${foundAsset.cabang} | Ruangan: ${foundAsset.lokasi}</p>
+                    <p class="font-bold text-slate-900">${escapeHtml(foundAsset.deskripsi)}</p>
+                    <p class="text-[11px] text-slate-500 font-mono">Cabang: ${escapeHtml(foundAsset.cabang)} | Ruangan: ${escapeHtml(foundAsset.lokasi)}</p>
                 `;
             }
 

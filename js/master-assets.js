@@ -13,17 +13,26 @@ function renderTable() {
     tbody.innerHTML = '';
 
     // Ambil ID aset yang sudah terscan berdasarkan cabang aktif di header
-    const scopedLogs = branchVal === 'ALL' ? historyLogs : historyLogs.filter(h => h.cabang.startsWith(branchVal) || branchVal.startsWith(h.cabang));
-    const scannedAssetIds = new Set(scopedLogs.map(h => String(h.assetId).trim().toLowerCase()));
+    const scopedLogs = branchVal === 'ALL' ? historyLogs : historyLogs.filter(h => {
+        const hCabang = String(h.cabang || '');
+        return hCabang.startsWith(branchVal) || branchVal.startsWith(hCabang);
+    });
+    const scannedAssetIds = new Set(scopedLogs.map(h => String(h.assetId || '').trim().toLowerCase()));
 
     const filtered = assets.filter(item => {
-        const itemId = String(item.id || item["ID Asset"] || "").trim().toLowerCase();
-        const matchSearch = item.id.toLowerCase().includes(searchVal) ||
-                            (item.subNumber && item.subNumber.toLowerCase().includes(searchVal)) ||
-                            item.deskripsi.toLowerCase().includes(searchVal) ||
-                            item.lokasi.toLowerCase().includes(searchVal);
-        const matchBranch = branchVal === 'ALL' || item.cabang.startsWith(branchVal) || branchVal.startsWith(item.cabang);
-        const matchRoom = roomVal === 'ALL' || item.lokasi === roomVal;
+        const itemIdRaw = String(item.id || item["ID Asset"] || "").trim();
+        const itemId = itemIdRaw.toLowerCase();
+        const itemSub = String(item.subNumber !== undefined && item.subNumber !== null ? item.subNumber : '0').toLowerCase();
+        const itemDesc = String(item.deskripsi || '').toLowerCase();
+        const itemLoc = String(item.lokasi || '');
+        const itemCabang = String(item.cabang || '');
+
+        const matchSearch = itemId.includes(searchVal) ||
+                            itemSub.includes(searchVal) ||
+                            itemDesc.includes(searchVal) ||
+                            itemLoc.toLowerCase().includes(searchVal);
+        const matchBranch = branchVal === 'ALL' || itemCabang.startsWith(branchVal) || branchVal.startsWith(itemCabang);
+        const matchRoom = roomVal === 'ALL' || itemLoc === roomVal;
 
         // Filter status berdasarkan kartu KPI dashboard yang diklik
         const isScanned = scannedAssetIds.has(itemId);
@@ -34,7 +43,7 @@ function renderTable() {
             matchStatus = !isScanned;
         }
 
-        return matchSearch && matchBranch && matchRoom;
+        return matchSearch && matchBranch && matchRoom && matchStatus;
     });
 
     const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
@@ -54,25 +63,32 @@ function renderTable() {
             </tr>`;
     } else {
         paginatedItems.forEach(item => {
+            const safeId = escapeHtml(item.id);
+            const safeSub = escapeHtml(item.subNumber || '0');
+            const safeCabang = escapeHtml(item.cabang);
+            const safeDesc = escapeHtml(item.deskripsi);
+            const safeCap = escapeHtml(item.capitalizedOn || '-');
+            const safeLok = escapeHtml(item.lokasi);
+
             const tr = document.createElement('tr');
             tr.className = "hover:bg-slate-50 transition border-b border-slate-100 text-xs";
             tr.innerHTML = `
-                <td class="py-3 px-3 sm:px-4 font-mono font-bold text-slate-900">${item.id}</td>
-                <td class="py-3 px-3 sm:px-4 font-mono text-slate-600">${item.subNumber || '0'}</td>
-                <td class="py-3 px-3 sm:px-4 text-slate-700 font-semibold">${item.cabang}</td>
-                <td class="py-3 px-3 sm:px-4 font-semibold text-slate-800">${item.deskripsi}</td>
-                <td class="py-3 px-3 sm:px-4 text-slate-500 font-mono text-[11px]">${item.capitalizedOn || '-'}</td>
-                <td class="py-3 px-3 sm:px-4"><span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded font-mono text-[11px]">${item.lokasi}</span></td>
+                <td class="py-3 px-3 sm:px-4 font-mono font-bold text-slate-900">${safeId}</td>
+                <td class="py-3 px-3 sm:px-4 font-mono text-slate-600">${safeSub}</td>
+                <td class="py-3 px-3 sm:px-4 text-slate-700 font-semibold">${safeCabang}</td>
+                <td class="py-3 px-3 sm:px-4 font-semibold text-slate-800">${safeDesc}</td>
+                <td class="py-3 px-3 sm:px-4 text-slate-500 font-mono text-[11px]">${safeCap}</td>
+                <td class="py-3 px-3 sm:px-4"><span class="bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded font-mono text-[11px]">${safeLok}</span></td>
                 <td class="py-3 px-3 sm:px-4 text-center">
                     <div class="flex items-center justify-center gap-1.5">
-                        <!-- Tombol Opname Asli -->
-                        <button onclick='openOpnameModal({"id": "${item.id}", "subNumber": "${item.subNumber || '0'}", "cabang": "${item.cabang}", "deskripsi": "${item.deskripsi.replace(/'/g, "\\'")}", "lokasi": "${item.lokasi}"}, "Manual")' class="bg-daihatsu-50 hover:bg-daihatsu-100 text-daihatsu-700 border border-daihatsu-200 px-2.5 py-1 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 shadow-2xs">
+                        <!-- Tombol Opname Aman (bebas error kutip ganda) -->
+                        <button type="button" data-id="${safeId}" data-sub="${safeSub}" onclick="openOpnameById(this.dataset.id, this.dataset.sub, 'Manual')" class="bg-daihatsu-50 hover:bg-daihatsu-100 text-daihatsu-700 border border-daihatsu-200 px-2.5 py-1 rounded-lg text-xs font-bold transition inline-flex items-center gap-1 shadow-2xs">
                             <i class="fa-solid fa-clipboard-check"></i>
                             <span>Opname</span>
                         </button>
                         
                         <!-- Tombol Hapus Aset dari Master & Database -->
-                        <button onclick="deleteMasterAsset('${item.id}', '${item.subNumber || '0'}')" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-bold transition flex items-center justify-center" title="Hapus Aset">
+                        <button type="button" data-id="${safeId}" data-sub="${safeSub}" onclick="deleteMasterAsset(this.dataset.id, this.dataset.sub)" class="px-2 py-1 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg text-xs font-bold transition flex items-center justify-center" title="Hapus Aset">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
@@ -167,6 +183,7 @@ function closeAddAssetModal() {
 
 function saveNewAsset(e) {
     e.preventDefault();
+    if (!requireAuthSession()) return;
     const id = safeGetValue('newAssetId').trim();
     const sub = safeGetValue('newAssetSubNumber', '0').trim();
     const cabang = safeGetValue('newAssetCabang').trim();
@@ -193,14 +210,18 @@ function saveNewAsset(e) {
     // Kirim ke database lewat Proxy Vercel
     fetch(PROXY_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders(true),
         body: JSON.stringify({
             action: "addMasterAsset",
             data: newAsset
         })
     })
-    .then(res => res.json())
     .then(res => {
+        if (handleUnauthorizedResponse(res.status)) return null;
+        return res.json();
+    })
+    .then(res => {
+        if (!res) return;
         if (res.status === "success") {
             // Hapus duplikat dari array lokal jika sempat tersisa, lalu tambahkan yang baru
             assets = assets.filter(a => !(String(a.id) === String(id) && String(a.subNumber || '0') === String(sub || '0')));
@@ -227,6 +248,7 @@ function saveNewAsset(e) {
 }
 
 function deleteMasterAsset(assetId, subNumber) {
+    if (!requireAuthSession()) return;
     askConfirm(
         'Hapus Aset dari Database',
         `Apakah Anda yakin ingin menghapus Aset ID ${assetId} (Sub: ${subNumber})? Data akan terhapus permanen dari Google Spreadsheet.`,
@@ -236,15 +258,19 @@ function deleteMasterAsset(assetId, subNumber) {
             // Kirim request POST ke Proxy Vercel
             fetch(PROXY_API_URL, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: getAuthHeaders(true),
                 body: JSON.stringify({
                     action: "deleteMasterAsset",
                     assetId: assetId,
                     subNumber: subNumber
                 })
             })
-            .then(res => res.json())
             .then(res => {
+                if (handleUnauthorizedResponse(res.status)) return null;
+                return res.json();
+            })
+            .then(res => {
+                if (!res) return;
                 if (res.status === "success") {
                     // Hapus dari array lokal setelah database sukses menghapusnya
                     assets = assets.filter(a => {
