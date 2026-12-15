@@ -138,98 +138,98 @@
             mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, rgba(0, 0, 0, 0.92) 60%, #000 100%);
         }
 
-        /* Fluid Container-Query Hero System (anti-geser saat sidebar buka/tutup & resize mobile-desktop) */
+        /* Fluid Container-Query Hero System (anti-geser & padat penuh serempak Mobile & Desktop) */
         .asv-hero-card {
             container-type: inline-size;
             container-name: asvhero;
         }
 
         .asv-hero-inner {
-            padding: clamp(12px, 3.2cqi, 40px) 0 clamp(12px, 3.2cqi, 40px) clamp(12px, 3.6cqi, 44px);
-            gap: clamp(8px, 2.2cqi, 28px);
+            padding: clamp(14px, 4cqi, 48px) 0 clamp(14px, 4cqi, 48px) clamp(13px, 4cqi, 48px);
+            gap: clamp(8px, 2.4cqi, 28px);
         }
 
         .asv-hero-left {
-            gap: clamp(8px, 2cqi, 24px);
+            gap: clamp(10px, 2.5cqi, 28px);
         }
 
         .asv-hero-badge {
-            font-size: clamp(7px, 1.1cqi, 12px);
-            padding: clamp(3px, 0.5cqi, 6px) clamp(8px, 1.35cqi, 16px);
-            gap: clamp(4px, 0.6cqi, 8px);
+            font-size: clamp(7px, 1.25cqi, 14px);
+            padding: clamp(3px, 0.6cqi, 7px) clamp(9px, 1.6cqi, 18px);
+            gap: clamp(4px, 0.7cqi, 9px);
         }
 
         .asv-hero-title {
-            font-size: clamp(15px, 4.2cqi, 48px);
-            line-height: 1.04;
-            margin-top: clamp(6px, 1.2cqi, 14px);
+            font-size: clamp(16px, 4.9cqi, 62px);
+            line-height: 1.03;
+            margin-top: clamp(6px, 1.4cqi, 16px);
         }
 
         .asv-hero-subtitle {
-            font-size: clamp(8px, 1.4cqi, 15px);
-            line-height: 1.35;
-            margin-top: clamp(4px, 0.85cqi, 10px);
-            max-width: clamp(165px, 42cqi, 450px);
+            font-size: clamp(8px, 1.6cqi, 18px);
+            line-height: 1.38;
+            margin-top: clamp(5px, 1cqi, 12px);
+            max-width: clamp(168px, 45cqi, 540px);
         }
 
         .asv-hero-tiles {
-            gap: clamp(4px, 1.05cqi, 13px);
-            max-width: clamp(178px, 43cqi, 460px);
+            gap: clamp(4px, 1.2cqi, 15px);
+            max-width: clamp(180px, 46cqi, 540px);
         }
 
         .asv-hero-tile {
-            padding: clamp(6px, 1.25cqi, 15px) clamp(2px, 0.45cqi, 8px);
-            border-radius: clamp(8px, 1.35cqi, 16px);
-            gap: clamp(3px, 0.65cqi, 8px);
+            padding: clamp(6px, 1.55cqi, 19px) clamp(2px, 0.55cqi, 10px);
+            border-radius: clamp(8px, 1.55cqi, 18px);
+            gap: clamp(3px, 0.8cqi, 10px);
         }
 
         .asv-hero-tile i {
-            font-size: clamp(11px, 2cqi, 22px);
+            font-size: clamp(11px, 2.35cqi, 28px);
         }
 
         .asv-hero-tile span {
-            font-size: clamp(5.8px, 1.02cqi, 12px);
+            font-size: clamp(5.8px, 1.2cqi, 14px);
         }
 
-        /* Progress Wing menempel rapi ke sisi kanan Hero Banner (sesuai referensi) */
+        /* Progress Wing menempel rapi ke sisi kanan Hero Banner (padat & proporsional di Mobile & Desktop) */
         .asv-hero-progress-wing {
             border-radius: 9999px 0 0 9999px;
             border-right: none;
-            padding: clamp(8px, 2.2cqi, 26px) clamp(12px, 3cqi, 36px) clamp(8px, 2.2cqi, 26px) clamp(10px, 2.3cqi, 28px);
-            gap: clamp(8px, 2cqi, 24px);
+            padding: clamp(9px, 2.8cqi, 34px) clamp(13px, 3.8cqi, 46px) clamp(9px, 2.8cqi, 34px) clamp(11px, 2.9cqi, 36px);
+            gap: clamp(9px, 2.5cqi, 30px);
         }
 
         .asv-hero-ring-box {
-            width: clamp(58px, 13.5cqi, 158px);
-            height: clamp(58px, 13.5cqi, 158px);
+            width: clamp(60px, 15.8cqi, 188px);
+            height: clamp(60px, 15.8cqi, 188px);
         }
 
         .asv-hero-ring-pct {
-            font-size: clamp(13px, 3.1cqi, 38px);
+            font-size: clamp(13.5px, 3.6cqi, 46px);
         }
 
         .asv-hero-ring-sub {
-            font-size: clamp(4.8px, 0.9cqi, 10.5px);
-            margin-top: clamp(1px, 0.35cqi, 5px);
+            font-size: clamp(5px, 1.05cqi, 12.5px);
+            margin-top: clamp(2px, 0.45cqi, 6px);
         }
 
         .asv-hero-prog-label {
-            font-size: clamp(6.2px, 1.08cqi, 12px);
+            font-size: clamp(6.5px, 1.25cqi, 14.5px);
         }
 
         .asv-hero-prog-ratio {
-            font-size: clamp(13px, 2.95cqi, 34px);
-            margin-top: clamp(2px, 0.4cqi, 5px);
+            font-size: clamp(13.5px, 3.5cqi, 42px);
+            margin-top: clamp(2px, 0.5cqi, 6px);
         }
 
         .asv-hero-prog-list {
-            gap: clamp(2px, 0.45cqi, 6px);
-            margin-top: clamp(4px, 0.85cqi, 10px);
-            font-size: clamp(6.8px, 1.22cqi, 14px);
+            gap: clamp(2.5px, 0.55cqi, 8px);
+            margin-top: clamp(4px, 1.05cqi, 13px);
+            font-size: clamp(7px, 1.42cqi, 16.5px);
         }
 
         .asv-hero-prog-list i {
-            font-size: clamp(8px, 1.25cqi, 14px);
+            font-size: clamp(8.5px, 1.45cqi, 16.5px);
         }
 
         /* Animasi melayang lembut untuk 4 badge fitur di Hero Banner */
