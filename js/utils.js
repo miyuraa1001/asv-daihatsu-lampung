@@ -167,7 +167,15 @@ function setDesktopSidebarState(isCollapsed) {
     } catch (e) {}
 }
 
+let sidebarAnimTimer = null;
+
 function toggleSidebar() {
+    document.body.classList.add('sidebar-animating');
+    clearTimeout(sidebarAnimTimer);
+    sidebarAnimTimer = setTimeout(() => {
+        document.body.classList.remove('sidebar-animating');
+    }, 220);
+
     const isCurrentlyCollapsed = document.body.classList.contains('sidebar-collapsed');
     setDesktopSidebarState(!isCurrentlyCollapsed);
 }

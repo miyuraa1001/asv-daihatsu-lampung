@@ -252,10 +252,22 @@
         .hero-float-delay-3 { animation-delay: 0.9s; }
         .hero-float-delay-4 { animation-delay: 1.35s; }
 
+        /* Pause heavy GPU effects briefly while sidebar width animates for 60fps smoothness */
+        body.sidebar-animating .hero-float-tile {
+            animation-play-state: paused !important;
+        }
+        body.sidebar-animating .asv-hero-progress-wing {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        body.sidebar-animating .asv-hero-ring-svg {
+            filter: none !important;
+        }
+
         /* Collapsible Desktop Icon-Rail Sidebar (sm+ / >= 640px) */
         @media (min-width: 640px) {
             body {
-                transition: padding-left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: padding-left 0.18s cubic-bezier(0.22, 1, 0.36, 1);
             }
             body.sidebar-collapsed {
                 padding-left: 76px;
@@ -265,7 +277,9 @@
             }
             #sidebar {
                 width: 76px;
-                transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+                will-change: width;
+                contain: layout style;
             }
             body.sidebar-expanded #sidebar {
                 width: 272px;
