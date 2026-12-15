@@ -83,13 +83,8 @@ function updatePwaInstallUI() {
 }
 
 function showPwaHelpModal(title, message) {
-    const modal = document.getElementById('infoModal');
-    const titleEl = document.getElementById('infoModalTitle');
-    const msgEl = document.getElementById('infoModalMessage');
-    if (modal && titleEl && msgEl) {
-        titleEl.innerText = title;
-        msgEl.innerText = message;
-        modal.classList.remove('hidden');
+    if (typeof showInfoModal === 'function') {
+        showInfoModal(title, message);
     } else if (typeof showToast === 'function') {
         showToast(title, message, 'info');
     }

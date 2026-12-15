@@ -366,15 +366,3 @@ function onBranchChange() {
     renderHistoryTable();
     renderRecapView();
 }
-
-function saveSheetsUrl(url) {
-    googleSheetsWebhookUrl = url.trim();
-    localStorage.setItem('app_sheets_url', googleSheetsWebhookUrl);
-    if (googleSheetsWebhookUrl) {
-        showToast('URL Google Sheets Tersimpan', 'Sistem akan mengirimkan data scan ke URL ini.', 'success');
-    }
-}
-
-function updateAuditorName(name) {
-    safeSetText('sidebarAuditorName', name || 'Petugas Audit');
-}

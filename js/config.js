@@ -29,10 +29,6 @@ let currentPage = 1;
 
 let html5QrCodeScanner = null;
 
-let isAutoSaveMode = false;
-
-let googleSheetsWebhookUrl = localStorage.getItem('app_sheets_url') || '';
-
 let currentMasterStatusFilter = 'ALL';
 
 let activeDashboardFilterType = 'SCANNED';

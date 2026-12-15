@@ -76,26 +76,6 @@ function toggleAttachmentHighlight() {
     }
 }
 
-function handleEvidencePhoto(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = function (e) {
-        activeEvidencePhoto = e.target.result;
-        const previewImg = document.getElementById('temuanPreviewImg');
-        const previewContainer = document.getElementById('temuanPreviewContainer');
-        const btnRemove = document.getElementById('btnRemoveFoto');
-
-        if (previewImg) previewImg.src = activeEvidencePhoto;
-        if (previewContainer) previewContainer.classList.remove('hidden');
-        if (btnRemove) btnRemove.classList.remove('hidden');
-
-        showToast('Foto Terlampir', 'Foto bukti temuan berhasil dimuat.', 'success');
-    };
-    reader.readAsDataURL(file);
-}
-
 function handleCompressedPhoto(event) {
     const file = event.target.files[0];
     if (!file) return;

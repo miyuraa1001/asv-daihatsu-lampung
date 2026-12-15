@@ -242,118 +242,11 @@ function processScanFromCameraModal() {
     openOpnameModal(scannedPreviewAsset, 'Scan');
 }
 
-function handleFileScan(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const html5QrCode = new Html5Qrcode("cameraReader");
-    html5QrCode.scanFile(file, true)
-        .then(decodedText => {
-            const inputEl = document.getElementById('mainBarcodeInput');
-            if (inputEl) inputEl.value = decodedText;
-            triggerOpnameLookup('Scan');
-        })
-        .catch(() => {
-            showToast('Barcode Tidak Terbaca', 'Pastikan foto barcode terlihat jelas dan fokus.', 'warning');
-        });
-}
-
-function handleImageBarcodeUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    closeScanMethodModal();
-    showToast('Memindai Gambar', 'Membaca barcode dari foto...', 'info');
-
-    const html5QrCode = new Html5Qrcode("cameraReader");
-    html5QrCode.scanFile(file, true)
-        .then(decodedText => {
-            html5QrCode.clear();
-            const inputEl = document.getElementById('mainBarcodeInput');
-            if (inputEl) inputEl.value = decodedText;
-            playBeepSound('success');
-            triggerOpnameLookup('Scan');
-        })
-        .catch(err => {
-            html5QrCode.clear();
-            playBeepSound('error');
-            showToast('Gagal Membaca', 'Barcode tidak ditemukan pada foto yang diambil. Coba ulangi.', 'error');
-        });
-}
-
-function handleNativeCameraScan(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    showToast('Memindai Foto', 'Mendeteksi barcode dari foto kamera HP...', 'info');
-
-    const html5QrCode = new Html5Qrcode("cameraReader");
-    
-    html5QrCode.scanFile(file, true)
-        .then(decodedText => {
-            html5QrCode.clear();
-            let rawText = decodedText.trim();
-            if (rawText.length < 8) {
-                showToast('Tidak Valid', 'Barcode terlalu pendek atau tidak terbaca.', 'warning');
-                return;
-            }
-
-            playBeepSound('success');
-            const inputEl = document.getElementById('mainBarcodeInput');
-            if (inputEl) inputEl.value = rawText;
-
-            let cleanedText = rawText.replace(/[-_]/g, " ");
-            let parts = cleanedText.split(/\s+/);
-            let scannedId = parts[0].trim().toLowerCase();
-            let scannedSub = (parts[1] || "0").trim().toLowerCase();
-
-            // Cari aset di master data
-            let foundAsset = assets.find(a => {
-                let dbId = String(a.id || a["ID Asset"] || "").trim().toLowerCase();
-                let dbSub = String(a.subNumber !== undefined ? a.subNumber : (a["Sub-Number"] !== undefined ? a["Sub-Number"] : "0")).trim().toLowerCase();
-                return dbId === scannedId && dbSub === scannedSub;
-            }) || assets.find(a => {
-                let dbId = String(a.id || a["ID Asset"] || "").trim().toLowerCase();
-                return dbId === scannedId;
-            });
-
-            if (!foundAsset) {
-                playBeepSound('error');
-                showToast('Tidak Terdaftar', `Nomor Aset "${rawText}" tidak ada di Master Data.`, 'warning');
-                return;
-            }
-
-            // Cek duplikat harian
-            const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '.');
-            const alreadyScannedToday = historyLogs.some(h => {
-                let hId = String(h.assetId || "").trim().toLowerCase();
-                let hSub = String(h.subNumber || "0").trim().toLowerCase();
-                let hDate = String(h.tanggalScan || "").trim();
-                return hId === String(foundAsset.id).trim().toLowerCase() && 
-                       hSub === String(foundAsset.subNumber || "0").trim().toLowerCase() && 
-                       hDate === todayStr;
-            });
-
-            if (alreadyScannedToday) {
-                playBeepSound('error');
-                showToast('Aset Sudah Terscan', `Aset ${foundAsset.id} sudah pernah dipindai hari ini.`, 'warning');
-                return;
-            }
-
-            // PENTING: Buka modal verifikasi agar petugas bisa klik tombol "Simpan Log Opname"
-            openOpnameModal(foundAsset, 'Scan');
-        })
-        .catch(err => {
-            html5QrCode.clear();
-            playBeepSound('error');
-            showToast('Barcode Tidak Terbaca', 'Pastikan foto stiker barcode jelas dan fokus.', 'warning');
-        });
-}
-
 // Handler khusus untuk foto barcode kamera HP dengan metode 'Scan'
 function handleNativeCameraScanWithMethod(event, methodType = 'Scan') {
     const file = event.target.files[0];
     if (!file) return;
+    event.target.value = '';
 
     showToast('Memindai Foto', 'Mendeteksi barcode dari foto kamera HP...', 'info');
 
@@ -462,45 +355,4 @@ function closeManualInputModal() {
     
     // Kirim secara eksplisit 'Manual' sebagai metode opname
     openOpnameModal(foundAsset, 'Manual');
-}
-
-// --- OPNAME LOOKUP & SCAN HANDLERS ---
-function triggerOpnameLookup(method = 'Scan') {
-    const inputEl = document.getElementById('mainBarcodeInput');
-    if (!inputEl) return;
-
-    const barcodeText = inputEl.value.trim();
-    if (!barcodeText) {
-        playBeepSound('error');
-        showToast('Input Kosong', 'Harap masukkan ID Asset barcode terlebih dahulu.', 'warning');
-        return;
-    }
-
-    let cleanedText = barcodeText.replace(/[-_]/g, " ");
-    let parts = cleanedText.split(/\s+/);
-    let scannedId = parts[0].trim().toLowerCase();
-    let scannedSub = (parts[1] || "0").trim().toLowerCase();
-
-    let foundAsset = assets.find(a => {
-        let dbId = String(a.id || a["ID Asset"] || "").trim().toLowerCase();
-        let dbSub = String(a.subNumber !== undefined ? a.subNumber : (a["Sub-Number"] !== undefined ? a["Sub-Number"] : "0")).trim().toLowerCase();
-        return dbId === scannedId && dbSub === scannedSub;
-    }) || assets.find(a => {
-        let dbId = String(a.id || a["ID Asset"] || "").trim().toLowerCase();
-        return dbId === scannedId;
-    });
-
-    if (!foundAsset) {
-        playBeepSound('error');
-        showToast('Aset Tidak Ditemukan', `Nomor Barcode "${barcodeText}" tidak terdaftar di Master Aset.`, 'warning');
-        return;
-    }
-
-    // Meneruskan parameter method secara tegas ('Scan' atau 'Manual')
-    openOpnameModal(foundAsset, method);
-}
-
-function fillBarcodeInput(assetId) {
-    const inputEl = document.getElementById('mainBarcodeInput');
-    if (inputEl) inputEl.value = assetId;
 }

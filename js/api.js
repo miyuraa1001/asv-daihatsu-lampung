@@ -91,26 +91,3 @@ function fetchDataFromBackend() {
         })
         .catch(err => console.error("Error getLogs:", err));
 }
-
-function sendLogToServer(logData) {
-    // Mengirim data menggunakan jalur Proxy Vercel yang aman dan terintegrasi token
-    return fetch(PROXY_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: "addLog", data: logData })
-    })
-    .then(res => res.json())
-    .then(res => {
-        if (res.status === "success") {
-            console.log("Log berhasil masuk database Google Spreadsheet.");
-            return true;
-        } else {
-            console.warn("Database menolak:", res.message);
-            return false;
-        }
-    })
-    .catch(err => {
-        console.error("Proxy sync error:", err);
-        return false;
-    });
-}

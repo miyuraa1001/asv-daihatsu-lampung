@@ -170,112 +170,6 @@ function renderKPIs() {
     }
 }
 
-function updateDashboardStats() {
-    const selectedBranch = safeGetValue('branchSelector', 'ALL');
-
-    // Filter aset berdasarkan cabang aktif
-    const scopedAssets = selectedBranch === 'ALL' 
-        ? assets 
-        : assets.filter(a => a.cabang.startsWith(selectedBranch) || selectedBranch.startsWith(a.cabang));
-
-    // Filter log riwayat berdasarkan cabang aktif
-    const scopedLogs = selectedBranch === 'ALL'
-        ? historyLogs
-        : historyLogs.filter(h => h.cabang.startsWith(selectedBranch) || selectedBranch.startsWith(h.cabang));
-
-    const totalAsset = scopedAssets.length;
-
-    // Hitung unik aset yang sudah terscan
-    const scannedAssetIds = new Set(scopedLogs.map(h => String(h.assetId).trim().toLowerCase()));
-    const totalScanned = scopedAssets.filter(a => scannedAssetIds.has(String(a.id).trim().toLowerCase())).length;
-    const totalPending = Math.max(0, totalAsset - totalScanned);
-
-    const scannedPct = totalAsset > 0 ? Math.round((totalScanned / totalAsset) * 100) : 0;
-    const pendingPct = totalAsset > 0 ? Math.round((totalPending / totalAsset) * 100) : 0;
-
-    // Update Teks Kartu KPI (Format angka ribuan id-ID)
-    const fmtTotal = totalAsset.toLocaleString('id-ID');
-    const fmtScanned = totalScanned.toLocaleString('id-ID');
-    const fmtPending = totalPending.toLocaleString('id-ID');
-
-    safeSetText('cardTotalAsset', fmtTotal);
-    safeSetText('cardScannedAsset', fmtScanned);
-    safeSetText('cardPendingAsset', fmtPending);
-    safeSetText('cardScannedPct', `${scannedPct}%`);
-    safeSetText('cardPendingPct', `${pendingPct}%`);
-
-    // Update Hero Banner Dynamic SVG Progress Ring
-    safeSetText('dashOverallRing', `${scannedPct}%`);
-    safeSetText('dashOverallText', `${fmtScanned} / ${fmtTotal}`);
-    safeSetText('dashHeroScannedCount', fmtScanned);
-    safeSetText('dashHeroPendingCount', fmtPending);
-
-    const ringArc = document.getElementById('dashOverallRingArc');
-    if (ringArc) {
-        const circumference = 2 * Math.PI * 50;
-        const clampedPct = Math.max(0, Math.min(100, Number(scannedPct) || 0));
-        ringArc.style.strokeDasharray = `${circumference.toFixed(2)}`;
-        ringArc.style.strokeDashoffset = `${(circumference * (1 - clampedPct / 100)).toFixed(2)}`;
-    }
-
-    const descLabel = selectedBranch === 'ALL' ? 'Semua Cabang Terdaftar' : `Business Area: ${selectedBranch}`;
-    safeSetText('labelFilterDesc', descLabel);
-
-    // --- HITUNG KONDISI FISIK DARI LOG (DIURUTKAN DARI YANG SPESIFIK) ---
-    let countGood = 0;
-    let countLight = 0;
-    let countHeavy = 0;
-    let countLost = 0;
-
-    scopedLogs.forEach(h => {
-        const targetVal = activeStatusType === 'aset' ? (h.statusAset || "") : (h.statusLabel || "");
-        const st = String(targetVal).trim().toLowerCase();
-
-        if (st.includes('baik')) {
-            countGood++;
-        } else if (st.includes('berat')) {
-            countHeavy++; // Cek 'berat' terlebih dahulu agar tidak tertukar
-        } else if (st.includes('ringan') || (st.includes('rusak') && !st.includes('berat'))) {
-            countLight++;
-        } else if (st.includes('hilang') || st.includes('tidak')) {
-            countLost++;
-        }
-    });
-
-    safeSetText('insightGood', countGood);
-    safeSetText('insightLight', countLight);
-    safeSetText('insightHeavy', countHeavy);
-    safeSetText('insightLost', countLost);
-
-    // Update Angka di Legenda Grafik
-    safeSetText('legGood', countGood);
-    safeSetText('legLight', countLight);
-    safeSetText('legHeavy', countHeavy);
-    safeSetText('legLost', countLost);
-    safeSetText('chartTotalScannedLabel', `${scopedLogs.length} Unit Verifikasi`);
-
-    // --- RENDER VISUAL MULTI-COLOR PROGRESS BAR CHART ---
-    const progressBarEl = document.getElementById('multiColorProgressBar');
-    if (progressBarEl) {
-        const totalScannedLogs = scopedLogs.length;
-        if (totalScannedLogs === 0) {
-            progressBarEl.innerHTML = `<div style="width: 100%" class="bg-slate-200 rounded-full transition-all duration-500" title="Belum ada data scan"></div>`;
-        } else {
-            const pGood = (countGood / totalScannedLogs) * 100;
-            const pLight = (countLight / totalScannedLogs) * 100;
-            const pHeavy = (countHeavy / totalScannedLogs) * 100;
-            const pLost = (countLost / totalScannedLogs) * 100;
-
-            progressBarEl.innerHTML = `
-                <div style="width: ${pGood}%" class="bg-emerald-500 h-full rounded-l-full transition-all duration-500" title="Kondisi Baik: ${countGood}"></div>
-                <div style="width: ${pLight}%" class="bg-amber-500 h-full transition-all duration-500" title="Rusak Ringan: ${countLight}"></div>
-                <div style="width: ${pHeavy}%" class="bg-rose-500 h-full transition-all duration-500" title="Rusak Berat: ${countHeavy}"></div>
-                <div style="width: ${pLost}%" class="bg-slate-700 h-full rounded-r-full transition-all duration-500" title="Hilang: ${countLost}"></div>
-            `;
-        }
-    }
-}
-
 // Fungsi untuk mengubah sudut pandang analisis di dashboard (Aset vs Label)
 function setDashboardPerspective(perspectiveType) {
     activeStatusType = perspectiveType; // 'aset' atau 'label'
@@ -314,24 +208,6 @@ function filterMasterFromCondition(conditionName) {
     activeConditionFilter = conditionName;
     // activeStatusType sudah bernilai 'aset' atau 'label' sesuai tombol switch yang sedang aktif di dashboard!
     switchView('scannedAssetView');
-}
-
-// Fungsi tombol switch kategori (Status Aset vs Status Label)
-function setDamageCategory(statusType) {
-    activeStatusType = statusType; // 'aset' atau 'label'
-    
-    const btnAset = document.getElementById('btnSwitchAset');
-    const btnLabel = document.getElementById('btnSwitchLabel');
-    
-    if (statusType === 'aset') {
-        if (btnAset) btnAset.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-daihatsu-600 text-white shadow-xs";
-        if (btnLabel) btnLabel.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-200 text-slate-700 hover:bg-slate-300";
-    } else {
-        if (btnLabel) btnLabel.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-daihatsu-600 text-white shadow-xs";
-        if (btnAset) btnAset.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-slate-200 text-slate-700 hover:bg-slate-300";
-    }
-    
-    renderDynamicFilteredTable();
 }
 
 // --- RENDER TABEL RINCIAN DENGAN JUDUL & LABEL DINAMIS YANG SESUAI ---

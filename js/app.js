@@ -62,13 +62,4 @@ window.onload = function () {
     renderKPIs();
     renderTable();
     renderHistoryTable();
-
-    const inputEl = document.getElementById('mainBarcodeInput');
-    if (inputEl) {
-        inputEl.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                triggerOpnameLookup('Manual');
-            }
-        });
-    }
 };
